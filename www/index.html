@@ -185,18 +185,22 @@
     ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.25); border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.45); }
 
-    /* Sidebar Backdrop for Mobile */
+    /* Sidebar Backdrop for Mobile (Zero-Lag GPU Opacity) */
     .sidebar-backdrop {
-      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.42);
       z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
     }
-    .sidebar-backdrop.active { display: block; }
+    .sidebar-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
-    /* Sidebar */
+    /* Sidebar (120fps Hardware Accelerated) */
     .sidebar {
       width: 275px;
       min-width: 275px;
@@ -206,17 +210,18 @@
       flex-direction: column;
       z-index: 40;
       overflow: hidden;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  min-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  background 0.3s ease;
+      contain: layout paint;
+      backface-visibility: hidden;
+      will-change: transform, margin-left;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .sidebar.collapsed {
-      width: 0;
-      min-width: 0;
-      border-right: none;
-    }
+  .sidebar.collapsed {
+    margin-left: -275px;
+    transform: translate3d(-100%, 0, 0);
+    border-right: none;
+  }
 
     .sidebar-top {
       padding: 16px;
@@ -360,7 +365,6 @@
       background: var(--bg-surface);
       color: var(--text-primary);
       font-weight: 600;
-      transform: translateX(2px);
     }
 
     .history-item-actions {
@@ -495,7 +499,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border-color);
-      backdrop-filter: blur(14px);
+      background: var(--bg-main);
       gap: 8px;
       flex-shrink: 0;
    }
@@ -763,19 +767,31 @@
       gap: 8px;
     }
     .user-file-chip {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 11px;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
       border-radius: 10px;
       background: var(--bg-main);
       border: 1px solid var(--border-color);
       font-size: 12px;
       font-weight: 600;
       color: var(--accent-solid);
-      width: fit-content;
-      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
       transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .user-file-chip span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+    .user-file-chip button {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .user-file-chip:hover {
       border-color: var(--accent-solid);
@@ -1351,21 +1367,90 @@
       background: #ffffff;
     }
 
-    /* Mobile Responsive Ratio */
-       @media (max-width: 768px) {
-      .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        width: 275px;
-        min-width: 275px;
-        height: 100dvh;
-        transform: translateX(-100%);
-        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
-      }
-      .sidebar.open { transform: translateX(0); }
-      .sidebar.collapsed { width: 275px; min-width: 275px; }
+    /* ChatGPT/Gemini Style Thinking Process Box */
+    .thinking-box {
+      margin-bottom: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-sidebar);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    .thinking-box summary {
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      user-select: none;
+      list-style: none;
+    }
+    .thinking-box summary::-webkit-details-marker { display: none; }
+    .thinking-box[open] summary {
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+    .thinking-content {
+      padding: 10px 13px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      max-height: 240px;
+      overflow-y: auto;
+      background: var(--bg-main);
+    }
+
+    /* ChatGPT/Gemini Style Follow-up Chips */
+    .followup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+      animation: fadeUp 0.25s ease;
+    }
+    .followup-chip {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .followup-chip:hover {
+      border-color: var(--accent-solid);
+      background: var(--bg-surface);
+      transform: translateY(-1px);
+    }
+    .input-icon-btn.web-active {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.14);
+    }
+
+  /* Mobile Responsive Ratio */
+     @media (max-width: 768px) {
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 275px;
+      min-width: 275px;
+      height: 100dvh;
+      margin-left: 0;
+      transform: translate3d(-100%, 0, 0);
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
+    }
+      .sidebar.open { transform: translate3d(0, 0, 0); }
+      .sidebar.collapsed { width: 275px; min-width: 275px; margin-left: 0; }
       .topbar { padding: calc(10px + env(safe-area-inset-top)) 12px 10px 12px; }
       .model-select.mini-smart-switch { max-width: 98px; font-size: 10px; padding: 3px 6px; height: 22px; }
       .mini-pill { padding: 6px 9px; font-size: 11.5px; }
@@ -1538,11 +1623,11 @@
           </svg>
         </div>
 
-        <select class="model-select mini-smart-switch" id="modelSelect" title="Select AI Model">
+        <select class="model-select mini-smart-switch" id="modelSelect" title="Auto Smart Switch">
           <option value="auto">Auto Smart</option>
-          <option value="openai/gpt-oss-120b">GPT-OSS 120B</option>
-          <option value="openai/gpt-oss-20b">GPT-OSS 20B</option>
-          <option value="qwen/qwen3.8-27b">Qwen 3.8 27B</option>
+          <option value="openai/gpt-oss-120b">GPT-OSS 120B (Think)</option>
+          <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (Think)</option>
+          <option value="openai/gpt-oss-20b">GPT-OSS 20B (Fast)</option>
         </select>
       </div>
 
@@ -1586,6 +1671,10 @@
         </button>
 
         <textarea id="promptInput" rows="1" placeholder="Ask Kovex AI anything..." oninput="handleInputUpdate(this)" onkeydown="handleKey(event)"></textarea>
+
+        <button class="input-icon-btn" id="webSearchBtn" onclick="toggleWebSearch()" title="Live Web Search (On/Off)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </button>
 
         <button class="input-icon-btn" id="micBtn" onclick="toggleVoiceInput()" title="Voice Input (Hinglish)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
@@ -2010,12 +2099,18 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       if (frame) frame.srcdoc = currentSandboxCode;
     }
 
+    function syncThemeMetaColor(theme) {
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0b0c0f' : '#ffffff');
+    }
+
     function cycleTheme() {
       const cur = document.documentElement.getAttribute('data-theme');
       const next = cur === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       document.getElementById('themeName').textContent = next === 'dark' ? 'Dark' : 'Light';
       localStorage.setItem('kovex_theme', next);
+      syncThemeMetaColor(next);
     }
 
     function handleInputUpdate(el) {
@@ -2298,11 +2393,11 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       filtered.forEach(chat => {
         const div = document.createElement('div');
         div.className = 'history-item' + (chat.id === currentChatId ? ' active' : '') + (chat.pinned ? ' pinned' : '');
+        div.onclick = () => loadChat(chat.id);
 
         const titleSpan = document.createElement('span');
         titleSpan.className = 'chat-title-text';
         titleSpan.textContent = chat.title || 'Untitled Chat';
-        titleSpan.onclick = () => loadChat(chat.id);
 
         const actionsWrap = document.createElement('div');
         actionsWrap.className = 'history-item-actions';
@@ -2349,13 +2444,30 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       currentChatId = id;
       const chat = chats.find(c => c.id === id);
       if (!chat) return;
+
+      closeMobileSidebar();
+      renderHistory();
+
       document.getElementById('welcomeScreen').style.display = 'none';
       const msgBox = document.getElementById('messages');
-      msgBox.innerHTML = '';
-      chat.messages.forEach((m, idx) => appendMessageUI(m.role, m.displayText !== undefined ? m.displayText : (m.fileName ? '' : m.content), idx, m.feedback, false, m.usedModel, m.fileName, m.imageUrl || ''));
-      updateChatLimitUI(chat);
-      renderHistory();
-      closeMobileSidebar();
+
+      /* Inline Kovex AI Logo Spinner inside Chat Area (No Full-Screen Splash) */
+      msgBox.innerHTML = `
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:55vh;gap:10px;opacity:0.9;">
+          <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(37,99,235,0.14),rgba(219,39,119,0.14));border:1px solid rgba(124,58,237,0.38);display:flex;align-items:center;justify-content:center;box-shadow:var(--glow-shadow);">
+            <svg class="meta-petal-spinner" style="width:28px;height:28px;" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#kovexSpinGrad)"/>
+            </svg>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => {
+        if (currentChatId !== id) return;
+        msgBox.innerHTML = '';
+        chat.messages.forEach((m, idx) => appendMessageUI(m.role, m.displayText !== undefined ? m.displayText : (m.fileName ? '' : m.content), idx, m.feedback, false, m.usedModel, m.fileName, m.imageUrl || ''));
+        updateChatLimitUI(chat);
+      }, 1500);
     }
 
     function deleteChat(id) {
@@ -2426,13 +2538,13 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
 
       if (role === 'user') {
         const previewBtnHtml = (fileName && msgIndex !== null)
-          ? `<button type="button" onclick="openAttachedFileViewer(${msgIndex})" style="margin-left:8px;padding:3px 10px;border-radius:99px;border:1px solid var(--accent-solid);background:var(--bg-surface);color:var(--accent-solid);font-size:11px;font-weight:700;cursor:pointer;">Preview</button>`
+          ? `<button type="button" onclick="openAttachedFileViewer(${msgIndex})" style="padding:3px 10px;border-radius:99px;border:1px solid var(--accent-solid);background:var(--bg-surface);color:var(--accent-solid);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;">Preview</button>`
           : '';
         const imgThumbHtml = imageUrl
-          ? `<img src="${imageUrl}" onclick="openAttachedFileViewer(${msgIndex})" style="max-width:220px;max-height:180px;border-radius:12px;object-fit:cover;cursor:pointer;border:1px solid var(--border-color);" />`
+          ? `<img src="${imageUrl}" onclick="openAttachedFileViewer(${msgIndex})" title="Tap to view full image" style="width:100%;max-width:240px;max-height:210px;border-radius:14px;object-fit:cover;cursor:pointer;display:block;" />`
           : '';
-        const fileChipHtml = fileName
-          ? `<div class="user-file-chip" style="cursor:default;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>${escapeHtml(fileName)}</span>${previewBtnHtml}</div>`
+        const fileChipHtml = (fileName && !imageUrl)
+          ? `<div class="user-file-chip"><svg style="flex-shrink:0;" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>${escapeHtml(fileName)}</span>${previewBtnHtml}</div>`
           : '';
         const safeDisplay = (content && content.includes('[Attached File:')) ? '' : content;
         const textHtml = safeDisplay ? `<div>${escapeHtml(safeDisplay)}</div>` : '';
@@ -2451,8 +2563,8 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           </div>`;
 
         const renderedBody = isStreaming
-          ? metaSpinnerHtml
-          : (typeof marked !== 'undefined' ? marked.parse(content) : escapeHtml(content));
+        ? metaSpinnerHtml
+        : formatFinalResponseWithThinking(content);
 
         div.innerHTML = `
           <div class="ai-avatar">${ICONS.emblem}</div>
@@ -2597,24 +2709,136 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       sendMessage();
     }
 
-    /* Smart Auto-Switch Model Router */
-    function resolveSmartModel(userText) {
-      const selected = document.getElementById('modelSelect').value;
-      if (selected !== 'auto') return selected;
-      const lower = userText.toLowerCase();
-      const isComplex = userText.length > 120 ||
-        /(code|python|html|javascript|script|debug|explain|architecture|strategy|analyze|math|essay)/i.test(lower);
-      return isComplex ? 'openai/gpt-oss-120b' : 'qwen/qwen3.8-27b';
+    /* Format Thinking (<think>...</think>) + Answer cleanly */
+    function formatFinalResponseWithThinking(rawText, isStillThinking = false) {
+      const text = String(rawText || '');
+      const thinkStart = text.indexOf('<think>');
+      if (thinkStart === -1) {
+        return typeof marked !== 'undefined' ? marked.parse(text) : escapeHtml(text);
+      }
+      const thinkEnd = text.indexOf('</think>');
+      let thoughtPart = '';
+      let answerPart = '';
+
+      if (thinkEnd !== -1) {
+        thoughtPart = text.slice(thinkStart + 7, thinkEnd).trim();
+        answerPart = text.slice(thinkEnd + 8).trim();
+      } else {
+        thoughtPart = text.slice(thinkStart + 7).trim();
+      }
+
+      const label = (thinkEnd === -1 || isStillThinking) ? 'Thinking deeply...' : 'Thought Process';
+      const openAttr = (thinkEnd === -1 || isStillThinking) ? 'open' : '';
+      const thinkHtml = thoughtPart
+        ? `<details class="thinking-box" ${openAttr}>
+            <summary>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-solid)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <span>${label}</span>
+            </summary>
+            <div class="thinking-content">${escapeHtml(thoughtPart)}</div>
+          </details>`
+        : '';
+
+      const answerHtml = answerPart
+        ? (typeof marked !== 'undefined' ? marked.parse(answerPart) : escapeHtml(answerPart))
+        : '';
+
+      return thinkHtml + answerHtml;
     }
 
-    /* Smart Auto-Switch Model Router */
+    /* Intelligent Auto-Switch Router (Active Groq Free Tier Models) */
     function resolveSmartModel(userText) {
       const selected = document.getElementById('modelSelect').value;
-      if (selected !== 'auto') return selected;
-      const lower = userText.toLowerCase();
-      const isComplex = userText.length > 120 ||
-        /(code|python|html|javascript|script|debug|explain|architecture|strategy|analyze|math|essay)/i.test(lower);
-      return isComplex ? 'openai/gpt-oss-120b' : 'qwen/qwen3.8-27b';
+      if (selected !== 'auto') {
+        return { model: selected, modeLabel: selected, effort: 'medium' };
+      }
+
+      const lower = userText.toLowerCase().trim();
+      const needsDeepThinking = /(why|how|solve|math|logic|reason|think|step by step|architecture|debug|algorithm|prove|compare|plan|strategy|kyun|kaise|samjhao|soch|calculation)/i.test(lower) || userText.length > 140;
+      const needsCoding = /(code|html|css|js|javascript|python|react|api|sql|bug|function|script|app|website)/i.test(lower);
+
+      if (needsDeepThinking || needsCoding) {
+        return { model: 'openai/gpt-oss-120b', modeLabel: 'Auto · Deep Think 120B', effort: 'high' };
+      }
+      if (userText.length < 35 && /^(hi|hello|hey|hii|kya hal|kaise ho|thanks|ok|bye|namaste)/i.test(lower)) {
+        return { model: 'openai/gpt-oss-20b', modeLabel: 'Auto · Instant 20B', effort: 'low' };
+      }
+      return { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Qwen 27B', effort: 'medium' };
+    }
+
+    let isWebSearchEnabled = false;
+    function toggleWebSearch() {
+      isWebSearchEnabled = !isWebSearchEnabled;
+      const btn = document.getElementById('webSearchBtn');
+      if (btn) btn.classList.toggle('web-active', isWebSearchEnabled);
+    }
+
+    /* Real-Time Dual Web Search (DuckDuckGo + Wikipedia Parallel Engine) */
+    async function fetchLiveWebContext(query) {
+      try {
+        const cleanQ = encodeURIComponent(query.slice(0, 140));
+        const wikiUrl = 'https://' + 'en.wikipedia.org' + '/w/api.php?action=query&list=search&srsearch=' + cleanQ + '&utf8=&format=json&origin=*&srlimit=3';
+        const ddgUrl = 'https://' + 'https://duckduckgo.com' + '/?q=' + cleanQ + '&format=json&no_html=1&skip_disambig=1';
+
+        const [wikiRes, ddgRes] = await Promise.allSettled([
+          fetch(wikiUrl).then(r => r.json()),
+          fetch(ddgUrl).then(r => r.json())
+        ]);
+
+        let results = [];
+
+        if (ddgRes.status === 'fulfilled' && ddgRes.value) {
+          const ddg = ddgRes.value;
+          if (ddg.AbstractText) {
+            results.push(`Instant Summary (${ddg.Heading || 'Web'}): ${ddg.AbstractText}`);
+          }
+          if (Array.isArray(ddg.RelatedTopics)) {
+            ddg.RelatedTopics.slice(0, 2).forEach(t => {
+              if (t && t.Text) results.push(`Related Info: ${t.Text}`);
+            });
+          }
+        }
+
+        if (wikiRes.status === 'fulfilled' && wikiRes.value?.query?.search) {
+          wikiRes.value.query.search.forEach((it, idx) => {
+            results.push(`Wiki ${idx + 1} (${it.title}): ${it.snippet.replace(/<[^>]+>/g, '')}`);
+          });
+        }
+
+        return results.length ? results.join('\n') : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    /* ChatGPT-Style Smart Auto Chat Title Generator */
+    async function generateSmartChatTitle(chatId, firstUserMsg) {
+      try {
+        const apiKey = localStorage.getItem('kovex_groq_key');
+        const chat = chats.find(c => c.id === chatId);
+        if (!apiKey || !chat) return;
+        const groqUrl = 'https://' + 'api.' + 'groq.com' + '/openai/v1/chat/completions';
+        const res = await fetch(groqUrl, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'openai/gpt-oss-20b',
+            temperature: 0.3,
+            max_tokens: 18,
+            messages: [
+              { role: 'system', content: 'Generate a short 2 to 4 word chat title for this user message. Return ONLY the title without quotes or punctuation.' },
+              { role: 'user', content: firstUserMsg.slice(0, 200) }
+            ]
+          })
+        });
+        const data = await res.json();
+        const smartTitle = (data.choices?.[0]?.message?.content || '').replace(/["']/g, '').trim();
+        if (smartTitle) {
+          chat.title = smartTitle.slice(0, 36);
+          localStorage.setItem('kovex_premium_chats', JSON.stringify(chats));
+          renderHistory();
+        }
+      } catch (e) {}
     }
 
     async function sendMessage() {
@@ -2671,7 +2895,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       updateChatLimitUI(currentChat);
     }
 
-    /* Ultra-Smooth Zero-Lag Streaming Engine */
+    /* ChatGPT / Gemini Style Live Markdown & Thinking Streaming Engine */
     async function streamAssistantReply(currentChat) {
       const apiKey = localStorage.getItem('kovex_groq_key');
       const sendBtn = document.getElementById('sendBtn');
@@ -2681,10 +2905,15 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
 
       const lastMsgObj = currentChat.messages[currentChat.messages.length - 1] || {};
       const lastUserPrompt = lastMsgObj.content || '';
-      let activeModel = lastMsgObj.imageUrl
-        ? 'qwen/qwen3.8-27b'
-        : resolveSmartModel(lastUserPrompt);
-      const msgDiv = appendMessageUI('assistant', '', null, null, true, activeModel);
+      const route = lastMsgObj.imageUrl
+      ? { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Vision 27B', effort: 'medium' }
+      : resolveSmartModel(lastUserPrompt);
+
+    let activeModel = route.model;
+    let activeBadgeLabel = route.modeLabel;
+    let activeEffort = route.effort || 'medium';
+
+      const msgDiv = appendMessageUI('assistant', '', null, null, true, activeBadgeLabel);
       const mdBody = msgDiv.querySelector('.md-body');
       const chatContainer = document.getElementById('chatContainer');
 
@@ -2693,9 +2922,6 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       let streamDone = false;
       let userAborted = false;
 
-      const renderMarkdownSafe = (txt) => (typeof marked !== 'undefined' ? marked.parse(txt) : escapeHtml(txt));
-
-      /* Lightweight Grok-Style Streaming (Zero CPU Lag) */
       const smoothRenderPromise = new Promise((resolve) => {
         let lastFrameTime = performance.now();
         let lastScrollTime = 0;
@@ -2706,26 +2932,27 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
             return;
           }
 
-          if (now - lastFrameTime >= 22 && displayedText.length < rawBuffer.length) {
+          const adaptiveInterval = displayedText.length > 1800 ? 75 : 28;
+          if (now - lastFrameTime >= adaptiveInterval && displayedText.length < rawBuffer.length) {
             lastFrameTime = now;
             const remaining = rawBuffer.length - displayedText.length;
-            const step = remaining > 400 ? 28 : remaining > 120 ? 12 : 5;
+            const step = remaining > 600 ? 48 : remaining > 180 ? 20 : 7;
 
             let nextIndex = displayedText.length + step;
             const nextSpace = rawBuffer.indexOf(' ', nextIndex);
-            if (nextSpace !== -1 && nextSpace - nextIndex <= 6) {
+            if (nextSpace !== -1 && nextSpace - nextIndex <= 8) {
               nextIndex = nextSpace + 1;
             }
 
             displayedText = rawBuffer.slice(0, Math.min(nextIndex, rawBuffer.length));
 
-            /* Streaming ke dauran fast HTML render (no heavy marked.parse freeze) */
-            const fastStreamHtml = escapeHtml(displayedText).replace(/\n/g, '<br>');
-            mdBody.innerHTML = fastStreamHtml + '<span class="typing-cursor"></span>';
+            const liveHtml = formatFinalResponseWithThinking(displayedText, true);
+            mdBody.innerHTML = liveHtml + '<span class="typing-cursor"></span>';
 
-            if (now - lastScrollTime > 90) {
+            if (now - lastScrollTime > 80) {
               lastScrollTime = now;
-              chatContainer.scrollTop = chatContainer.scrollHeight;
+              const isNearBottom = chatContainer.scrollHeight - chatContainer.scrollTop - chatContainer.clientHeight < 220;
+              if (isNearBottom) chatContainer.scrollTop = chatContainer.scrollHeight;
             }
           }
 
@@ -2745,15 +2972,25 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         const temp = parseFloat(localStorage.getItem('kovex_temp') || '0.7');
 
         const personaPrompts = {
-          auto_hinglish: `CRITICAL TONE & LANGUAGE RULE: Automatically mirror the user's exact conversational tone, energy, formality, and slang in a deeply realistic, human-like way (casual bhai-style if they talk casually, serious/empathetic if they are stressed, playful if they joke, crisp if they are direct). By default, respond in natural everyday Hinglish (Hindi + English written in Roman script), unless the user explicitly writes purely in English or requests another language.`,
-          coder: 'You are a 10x Senior Software Engineer. Write clean, well-explained, production-grade code with clear Hinglish/English explanations.',
+          auto_hinglish: `CRITICAL TONE & LANGUAGE RULE: Automatically mirror the user's exact conversational tone, energy, formality, and slang in a deeply realistic, human-like way. By default, respond in natural everyday Hinglish (Hindi + English written in Roman script), unless the user explicitly writes purely in English or requests another language. Format answers cleanly like ChatGPT/Gemini using clear headings, bullet points, and bold highlights.`,
+          coder: 'You are a 10x Senior Software Engineer. Think carefully about edge cases, then write clean, well-explained, production-grade code.',
           teacher: 'Explain concepts step-by-step in easy Hinglish with clear headings and relatable real-world examples.',
           professional: 'Respond in clear, polished, well-structured English.'
         };
 
         const memoryBlock = customMemory
-          ? `\n\nUser Custom Memory & Permanent Instructions (Strictly follow these):\n${customMemory}`
+          ? `\n\nUser Saved Memory (Always remember & use naturally):\n${customMemory}`
           : '';
+
+        const autoMemoryRule = `\n\nAUTO-MEMORY SYSTEM: If the user reveals an important lasting fact about themselves (name, profession, city, coding skills, goals, or preferences like "yaad rakhna" / "remember"), append a hidden tag at the very end of your response in this exact format: [SAVE_MEMORY: short fact here]. Do NOT mention this tag in your text.\n\nFOLLOW-UP SUGGESTIONS RULE: At the very end of your reply, add 2 short, helpful next-question chips in this exact format: [FOLLOWUPS: Question 1 | Question 2].`;
+
+        let webContextBlock = '';
+        if (isWebSearchEnabled && lastUserPrompt) {
+          const webData = await fetchLiveWebContext(lastUserPrompt);
+          if (webData) {
+            webContextBlock = `\n\nLIVE WEB SEARCH RESULTS (Use these facts to answer accurately):\n${webData}`;
+          }
+        }
 
         const fetchGroq = async (modelToTry) => {
           const groqEndpoint = 'https://' + 'api.' + 'groq.com' + '/openai/v1/chat/completions';
@@ -2765,22 +3002,24 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              model: modelToTry,
-              temperature: temp,
-              stream: true,
-              messages: [
-                { role: 'system', content: `${CREATOR_SYSTEM_PROMPT}\n\nStyle & Tone Preference: ${personaPrompts[persona] || personaPrompts.auto_hinglish}${memoryBlock}` },
+            model: modelToTry,
+            temperature: temp,
+            reasoning_effort: activeEffort,
+            stream: true,
+            messages: [
+                { role: 'system', content: `${CREATOR_SYSTEM_PROMPT}\n\nStyle & Tone Preference: ${personaPrompts[persona] || personaPrompts.auto_hinglish}${memoryBlock}${autoMemoryRule}${webContextBlock}` },
                 ...currentChat.messages.map((m, i) => {
+                  const cleanHistoryContent = String(m.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
                   if (m.imageUrl && i === currentChat.messages.length - 1) {
                     return {
                       role: 'user',
                       content: [
-                        { type: 'text', text: m.content || 'Analyze this image.' },
+                        { type: 'text', text: cleanHistoryContent || 'Analyze this image.' },
                         { type: 'image_url', image_url: { url: m.imageUrl } }
                       ]
                     };
                   }
-                  return { role: m.role, content: m.content };
+                  return { role: m.role, content: cleanHistoryContent };
                 })
               ]
             })
@@ -2790,12 +3029,13 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         let response = await fetchGroq(activeModel);
 
         if (!response.ok && !lastMsgObj.imageUrl && document.getElementById('modelSelect').value === 'auto') {
-          const fallbackModel = activeModel === 'openai/gpt-oss-120b' ? 'openai/gpt-oss-20b' : 'openai/gpt-oss-120b';
-          activeModel = fallbackModel;
-          const tagEl = msgDiv.querySelector('.model-tag span');
-          if (tagEl) tagEl.textContent = `${fallbackModel} (Auto-Fallback)`;
-          response = await fetchGroq(fallbackModel);
-        }
+        activeModel = 'openai/gpt-oss-20b';
+        activeBadgeLabel = 'Auto · GPT-OSS 20B';
+        activeEffort = 'medium';
+        const tagEl = msgDiv.querySelector('.model-tag span');
+        if (tagEl) tagEl.textContent = activeBadgeLabel;
+        response = await fetchGroq(activeModel);
+      }
 
         if (!response.ok) {
           let errMsg = 'Groq API Error';
@@ -2824,8 +3064,17 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
             if (jsonStr === '[DONE]') break;
             try {
               const parsed = JSON.parse(jsonStr);
-              const delta = parsed.choices?.[0]?.delta?.content || '';
-              rawBuffer += delta;
+              const deltaObj = parsed.choices?.[0]?.delta || {};
+              if (deltaObj.reasoning) {
+                if (!rawBuffer.includes('<think>')) rawBuffer += '<think>';
+                rawBuffer += deltaObj.reasoning;
+              }
+              if (deltaObj.content) {
+                if (rawBuffer.includes('<think>') && !rawBuffer.includes('</think>')) {
+                  rawBuffer += '</think>\n\n';
+                }
+                rawBuffer += deltaObj.content;
+              }
             } catch (e) {}
           }
         }
@@ -2842,20 +3091,50 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         isGenerating = false;
         sendBtn.innerHTML = ICONS.send;
 
-        const finalText = rawBuffer || '(Stopped)';
-        mdBody.innerHTML = renderMarkdownSafe(finalText);
+        let finalText = rawBuffer || '(Stopped)';
+        let memorySavedBadge = '';
+        const memMatch = finalText.match(/\[SAVE_MEMORY:\s*([^\]]+)\]/i);
+        if (memMatch && memMatch[1]) {
+          const newFact = memMatch[1].trim();
+          finalText = finalText.replace(memMatch[0], '').trim();
+          const existingMem = (localStorage.getItem('kovex_custom_memory') || '').trim();
+          if (!existingMem.toLowerCase().includes(newFact.toLowerCase())) {
+            const updatedMem = existingMem ? `${existingMem}\n• ${newFact}` : `• ${newFact}`;
+            localStorage.setItem('kovex_custom_memory', updatedMem);
+          }
+          memorySavedBadge = `<div class="model-tag" style="color:var(--accent-solid);border-color:rgba(124,58,237,0.35);"><span>🧠 Memory updated</span></div>`;
+        }
+
+        mdBody.innerHTML = formatFinalResponseWithThinking(finalText, false);
         enhanceCodeBlocks(msgDiv);
         chatContainer.scrollTop = chatContainer.scrollHeight;
 
         const metaRow = msgDiv.querySelector('.model-meta-row');
         if (metaRow) {
-          metaRow.insertAdjacentHTML('beforeend', `<div class="model-tag">${ICONS.clock}<span>${calcReadingTime(finalText)}</span></div>`);
+          const cleanForTime = finalText.replace(/<think>[\s\S]*?<\/think>/g, '');
+          metaRow.insertAdjacentHTML('beforeend', '<div class="model-tag">' + ICONS.clock + '<span>' + calcReadingTime(cleanForTime) + '</span></div>' + memorySavedBadge);
+        }
+
+        let followUpsHtml = '';
+        const fuMatch = finalText.match(/\[FOLLOWUPS:\s*([^\]]+)\]/i);
+        if (fuMatch && fuMatch[1]) {
+          const qs = fuMatch[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
+          finalText = finalText.replace(fuMatch[0], '').trim();
+          mdBody.innerHTML = formatFinalResponseWithThinking(finalText, false);
+          enhanceCodeBlocks(msgDiv);
+          if (qs.length) {
+            followUpsHtml = `<div class="followup-row">${qs.map(q => `<button type="button" class="followup-chip" onclick="usePrompt('${escapeHtml(q).replace(/'/g, "\\'")}')"><span>✨ ${escapeHtml(q)}</span></button>`).join('')}</div>`;
+          }
         }
 
         const newIdx = currentChat.messages.length;
-        currentChat.messages.push({ role: 'assistant', content: finalText, feedback: null, usedModel: activeModel });
+        currentChat.messages.push({ role: 'assistant', content: finalText, feedback: null, usedModel: activeBadgeLabel });
         localStorage.setItem('kovex_premium_chats', JSON.stringify(chats));
-        msgDiv.querySelector('.ai-wrapper').insertAdjacentHTML('beforeend', buildActionBar(newIdx, null));
+        msgDiv.querySelector('.ai-wrapper').insertAdjacentHTML('beforeend', buildActionBar(newIdx, null) + followUpsHtml);
+
+        if (currentChat.messages.length === 2 && lastUserPrompt) {
+          generateSmartChatTitle(currentChat.id, lastUserPrompt);
+        }
       }
     }
   </script>
