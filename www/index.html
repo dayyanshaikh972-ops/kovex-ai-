@@ -3089,7 +3089,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           return;
         }
         const part = encodeURIComponent(chunks[idx++].trim());
-        const ttsUrl = 'https://googleapis.com' + part;
+        const ttsUrl = `https://google.com{part}`;
         const audio = new Audio(ttsUrl);
         activeTtsAudio = audio;
         audio.onended = playNextChunk;
@@ -3312,7 +3312,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       try {
         const cleanQ = encodeURIComponent(query.slice(0, 140));
         const wikiUrl = 'https://' + 'en.wikipedia.org' + '/w/api.php?action=query&list=search&srsearch=' + cleanQ + '&utf8=&format=json&origin=*&srlimit=3';
-        const ddgUrl = 'https://' + 'https://duckduckgo.com' + '/?q=' + cleanQ + '&format=json&no_html=1&skip_disambig=1';
+        const ddgUrl = 'https://duckduckgo.com' + cleanQ + '&format=json&no_html=1&skip_disambig=1';
 
         const [wikiRes, ddgRes] = await Promise.allSettled([
           fetch(wikiUrl).then(r => r.json()),
