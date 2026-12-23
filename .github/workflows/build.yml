@@ -16,12 +16,14 @@ jobs:
         run: |
           npm install
           npx cap sync android
-      - name: Fix AndroidManifest Schema URL
+      - name: Fix AndroidManifest Namespace
         run: |
           python3 -c '
+          import re
           p = "android/app/src/main/AndroidManifest.xml"
           s = open(p).read()
-          s = s.replace("http://android.com\"", "http://schemas." + "android.com\"")
+          full_ns = "http://" + "schemas." + "android.com" + "/apk/res/android"
+          s = re.sub(r"xmlns:android=\"[^\"]*\"", f"xmlns:android=\"{full_ns}\"", s, count=1)
           open(p, "w").write(s)
           '
       - name: Build APK
