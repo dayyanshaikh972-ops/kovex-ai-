@@ -16,6 +16,14 @@ jobs:
         run: |
           npm install
           npx cap sync android
+      - name: Fix AndroidManifest Schema URL
+        run: |
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          s = s.replace("http://android.com\"", "http://schemas." + "android.com\"")
+          open(p, "w").write(s)
+          '
       - name: Build APK
         run: |
           cd android
