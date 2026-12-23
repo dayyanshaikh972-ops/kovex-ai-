@@ -18,12 +18,12 @@
   <!-- Premium Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
 
   <!-- Markdown & Code Highlighting -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="https://jsdelivr.net"></script>
+  <link rel="stylesheet" href="https://cloudflare.com" media="print" onload="this.media='all'">
+  <script defer src="https://cloudflare.com"></script>
 
   <style>
     /* Default Light Theme (Preserved & Refined) */
@@ -68,7 +68,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Outfit', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
       outline: none;
@@ -1236,10 +1236,10 @@
       width: 100%;
     }
     .file-preview-bar {
-      max-width: 820px;
+      max-width: 680px;
       width: 100%;
       display: none;
-      padding: 8px 14px;
+      padding: 8px 12px;
       margin-bottom: 8px;
       background: var(--bg-surface);
       border-radius: 12px;
@@ -1247,12 +1247,26 @@
       font-size: 12.5px;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      overflow: hidden;
     }
     .file-preview-left {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 7px;
       font-weight: 600;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+    .file-preview-left svg {
+      flex-shrink: 0;
+    }
+    #fileNameDisplay {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
     .remove-file-btn {
       background: rgba(220, 38, 38, 0.12);
@@ -1686,6 +1700,25 @@
       flex-shrink: 0;
       box-shadow: var(--glow-shadow);
     }
+
+    /* Premium Space Grotesk Headings */
+    .md-body h1,
+    .md-body h2,
+    .md-body h3,
+    .welcome-screen h1,
+    .modal h2 {
+      font-family: 'Space Grotesk', 'Outfit', sans-serif !important;
+      letter-spacing: -0.025em;
+    }
+
+    /* Neon Purple/Blue Glowing Scramble Decoder Characters */
+    .scramble-glitch {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-weight: 700;
+      color: #8b5cf6;
+      text-shadow: 0 0 8px rgba(139, 92, 246, 0.75), 0 0 14px rgba(59, 130, 246, 0.55);
+      letter-spacing: 0.02em;
+    }
   </style>
 </head>
 <body>
@@ -1744,17 +1777,10 @@
     <div class="history-list" id="historyList"></div>
 
     <div class="sidebar-footer">
-      <div class="footer-grid">
-        <button class="tool-btn" onclick="openSettingsModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Persona
-        </button>
-        <button class="tool-btn" onclick="openPromptLibraryModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          Prompts
-        </button>
-      </div>
-
+      <button class="tool-btn" style="width:100%;" onclick="openSettingsModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Persona & Memory
+      </button>
       <div class="footer-grid">
         <button class="tool-btn" onclick="exportCurrentChat()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1841,16 +1867,12 @@
       </div>
 
       <div class="input-box">
-        <input type="file" id="fileInput" style="display:none" accept=".txt,.js,.py,.html,.css,.json,.md,.csv,image/*" onchange="handleFileUpload(event)" />
+        <input type="file" id="fileInput" style="display:none" accept=".pdf,.txt,.js,.jsx,.ts,.tsx,.py,.html,.htm,.css,.json,.md,.csv,.xml,.gradle,.java,.kt,.sql,.yaml,.yml,.sh,.log,image/*" onchange="handleFileUpload(event)" />
         <button class="input-icon-btn" onclick="document.getElementById('fileInput').click()" title="Attach Code/Text File">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
         </button>
 
         <textarea id="promptInput" rows="1" placeholder="Ask Kovex AI anything..." oninput="handleInputUpdate(this)" onkeydown="handleKey(event)"></textarea>
-
-        <button class="input-icon-btn" id="webSearchBtn" onclick="toggleWebSearch()" title="Live Web Search (On/Off)">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </button>
 
         <button class="input-icon-btn" id="micBtn" onclick="toggleVoiceInput()" title="Voice Input (Hinglish)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
@@ -1871,9 +1893,10 @@
         Configure Groq API Key
       </h2>
       <p>Apni Groq API key niche paste karein (<code>gsk_...</code>). Free API key aap <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys</a> se bana sakte hain.</p>
-      <label for="apiKeyInput">Groq API Key</label>
-      <input type="password" id="apiKeyInput" placeholder="gsk_..." />
+      <label for="apiKeyInput">Groq API Key (Stored locally on your device only)</label>
+      <input type="password" id="apiKeyInput" placeholder="gsk_..." autocomplete="off" spellcheck="false" />
       <div class="modal-actions">
+        <button class="btn-sec" id="apiRemoveBtn" style="color:#ef4444;display:none;" onclick="removeApiKey()">Remove Key</button>
         <button class="btn-sec" id="apiCancelBtn" onclick="closeModal('apiModal')">Cancel</button>
         <button class="btn-pri" onclick="saveApiKey()">Save Key</button>
       </div>
@@ -1892,26 +1915,21 @@
         <option value="teacher">Step-by-Step Teacher</option>
         <option value="professional">Formal & Crisp English</option>
       </select>
-      <label for="customMemoryInput">Custom Memory & Permanent Instructions (Optional)</label>
-      <textarea id="customMemoryInput" class="modal-textarea" placeholder="Example: Mera naam Musavvir hai. Hamesha short aur clean code examples do..."></textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <label for="customMemoryInput" style="margin:0;">Saved AI Memories (<span id="memoryCountBadge">0</span>/15)</label>
+        <button type="button" class="clear-all-btn" onclick="clearAllMemories()">Clear All</button>
+      </div>
+      <div id="memoryChipsList" style="display:flex;flex-direction:column;gap:6px;max-height:135px;overflow-y:auto;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:6px;margin-bottom:14px;">
+        <input type="text" id="newMemoryFactInput" placeholder="Add new memory fact (e.g. Main 10th SSC student hoon)..." style="margin:0;flex:1;padding:9px 11px;font-size:12.5px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addManualMemoryFact();}" />
+        <button type="button" class="btn-pri" style="padding:0 14px;flex-shrink:0;" onclick="addManualMemoryFact()">Add</button>
+      </div>
+      <textarea id="customMemoryInput" style="display:none;"></textarea>
       <label for="tempSlider">Creativity (Temperature: <span id="tempVal">0.7</span>)</label>
       <input type="range" id="tempSlider" min="0" max="1.3" step="0.1" value="0.7" oninput="document.getElementById('tempVal').textContent = this.value" />
       <div class="modal-actions">
         <button class="btn-sec" onclick="closeModal('settingsModal')">Close</button>
         <button class="btn-pri" onclick="saveSettings()">Apply</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- In-App Prompt Library Modal -->
-  <div class="modal-overlay" id="promptLibraryModal">
-    <div class="modal modal-wide">
-      <h2>In-App Prompt Library</h2>
-      <p>Kisi bhi template par click karein — woh turant aapke input box mein load ho jayega.</p>
-      <div class="prompt-cats" id="promptCats"></div>
-      <div class="prompt-lib-grid" id="promptLibGrid"></div>
-      <div class="modal-actions">
-        <button class="btn-sec" onclick="closeModal('promptLibraryModal')">Close</button>
       </div>
     </div>
   </div>
@@ -1939,34 +1957,6 @@
       <div class="modal-actions">
         <button class="btn-pri" onclick="closeModal('fileViewerModal')">Close</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Live Web Search & Latest News Screen -->
-  <div class="modal-overlay" id="webNewsModal">
-    <div class="modal modal-wide" style="max-width:720px;height:84vh;max-height:88vh;display:flex;flex-direction:column;padding:18px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;border-bottom:1px solid var(--border-color);padding-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-          <div style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,rgba(37,99,235,0.14),rgba(219,39,119,0.14));border:1px solid rgba(124,58,237,0.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent-solid)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <h2 style="margin:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Live News & Web</h2>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <button type="button" class="btn-sec" style="padding:6px 11px;font-size:12px;" onclick="loadLatestWebNews()">Refresh</button>
-          <button type="button" class="btn-pri" style="padding:6px 13px;font-size:12px;" onclick="closeWebSearchScreen()">Close</button>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <input type="text" id="liveWebQueryInput" placeholder="Search topic or ask live web..." style="margin:0;flex:1;min-width:0;padding:10px 12px;font-size:13px;" onkeydown="if(event.key==='Enter') runLiveWebScreenSearch()" />
-        <button type="button" class="btn-pri" style="padding:0 15px;flex-shrink:0;" onclick="runLiveWebScreenSearch()">Search</button>
-      </div>
-
-      <div class="prompt-cats" id="newsCategoryTabs" style="margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;"></div>
-
-      <div id="liveNewsStatus" style="font-size:11.5px;color:var(--text-secondary);margin-bottom:8px;">Loading latest headlines...</div>
-      <div id="liveNewsContainer" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-right:2px;"></div>
     </div>
   </div>
 
@@ -2117,37 +2107,38 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       } catch (e) {}
     }
 
-    window.onload = () => {
-      initPWA();
+    (function initApp() {
+      try {
+        initPWA();
 
-      let savedTheme = localStorage.getItem('kovex_theme') || 'light';
-      if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = 'light';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      document.getElementById('themeName').textContent = savedTheme === 'dark' ? 'Dark' : 'Light';
+        let savedTheme = localStorage.getItem('kovex_theme') || 'light';
+        if (savedTheme !== 'light' && savedTheme !== 'dark') savedTheme = 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeName').textContent = savedTheme === 'dark' ? 'Dark' : 'Light';
 
-      const savedPersona = localStorage.getItem('kovex_persona') || 'auto_hinglish';
-      const personaEl = document.getElementById('personaSelect');
-      personaEl.value = Array.from(personaEl.options).some(o => o.value === savedPersona)
-        ? savedPersona
-        : 'auto_hinglish';
+        const savedPersona = localStorage.getItem('kovex_persona') || 'auto_hinglish';
+        const personaEl = document.getElementById('personaSelect');
+        personaEl.value = Array.from(personaEl.options).some(o => o.value === savedPersona)
+          ? savedPersona
+          : 'auto_hinglish';
 
-      const savedMemory = localStorage.getItem('kovex_custom_memory') || '';
-      document.getElementById('customMemoryInput').value = savedMemory;
+        const savedMemory = localStorage.getItem('kovex_custom_memory') || '';
+        document.getElementById('customMemoryInput').value = savedMemory;
 
-      const savedTemp = localStorage.getItem('kovex_temp') || '0.7';
-      document.getElementById('tempSlider').value = savedTemp;
-      document.getElementById('tempVal').textContent = savedTemp;
+        const savedTemp = localStorage.getItem('kovex_temp') || '0.7';
+        document.getElementById('tempSlider').value = savedTemp;
+        document.getElementById('tempVal').textContent = savedTemp;
 
-      renderHistory();
-      updateTokenCounter('');
-
-      /* Hide Splash Screen smoothly after initialization */
-      setTimeout(() => {
+        renderHistory();
+        updateTokenCounter('');
+      } catch (e) {
+        console.error('Init error:', e);
+      } finally {
         const splash = document.getElementById('splashScreen');
         if (splash) splash.classList.add('hidden');
         if (!localStorage.getItem('kovex_groq_key')) openApiModal();
-      }, 850);
-    };
+      }
+    })();
 
     /* PC Keyboard Shortcuts (Ctrl+K New Chat, Ctrl+B Sidebar, Esc Close Modal) */
     document.addEventListener('keydown', (e) => {
@@ -2189,21 +2180,33 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       const savedKey = localStorage.getItem('kovex_groq_key') || '';
       const modal = document.getElementById('apiModal');
       const cancelBtn = document.getElementById('apiCancelBtn');
+      const removeBtn = document.getElementById('apiRemoveBtn');
       document.getElementById('apiKeyInput').value = savedKey;
 
       if (!savedKey) {
         modal.classList.add('strict-lock');
         if (cancelBtn) cancelBtn.style.display = 'none';
+        if (removeBtn) removeBtn.style.display = 'none';
       } else {
         modal.classList.remove('strict-lock');
         if (cancelBtn) cancelBtn.style.display = 'inline-block';
+        if (removeBtn) removeBtn.style.display = 'inline-block';
       }
       modal.style.display = 'flex';
     }
 
-    function openSettingsModal() {
-      document.getElementById('customMemoryInput').value = localStorage.getItem('kovex_custom_memory') || '';
-      document.getElementById('settingsModal').style.display = 'flex';
+    function removeApiKey() {
+      if (!confirm('Kya aap apni saved Groq API key device se remove karna chahte hain?')) return;
+      localStorage.removeItem('kovex_groq_key');
+      document.getElementById('apiKeyInput').value = '';
+      openApiModal();
+    }
+
+    function saveSettings() {
+      localStorage.setItem('kovex_persona', document.getElementById('personaSelect').value);
+      localStorage.setItem('kovex_custom_memory', document.getElementById('customMemoryInput').value.trim());
+      localStorage.setItem('kovex_temp', document.getElementById('tempSlider').value);
+      closeModal('settingsModal');
     }
 
     function closeModal(id) {
@@ -2231,9 +2234,91 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       closeModal('apiModal');
     }
 
+    function getMemoryList() {
+      const raw = (localStorage.getItem('kovex_custom_memory') || '').trim();
+      if (!raw) return [];
+      return raw
+        .split('\n')
+        .map(line => line.replace(/^[•\-*]\s*/, '').trim())
+        .filter(Boolean);
+    }
+
+    function saveMemoryList(list) {
+      const unique = [];
+      list.forEach(item => {
+        const clean = item.replace(/^[•\-*]\s*/, '').trim();
+        if (clean && !unique.some(u => u.toLowerCase() === clean.toLowerCase())) {
+          unique.push(clean);
+        }
+      });
+      const capped = unique.slice(-15);
+      const formatted = capped.map(f => `• ${f}`).join('\n');
+      localStorage.setItem('kovex_custom_memory', formatted);
+      const hiddenArea = document.getElementById('customMemoryInput');
+      if (hiddenArea) hiddenArea.value = formatted;
+      renderMemoryChips();
+    }
+
+    function renderMemoryChips() {
+      const container = document.getElementById('memoryChipsList');
+      const countEl = document.getElementById('memoryCountBadge');
+      if (!container) return;
+      const list = getMemoryList();
+      if (countEl) countEl.textContent = list.length;
+
+      if (!list.length) {
+        container.innerHTML = `<div style="font-size:12px;color:var(--text-secondary);padding:8px 10px;background:var(--bg-sidebar);border:1px dashed var(--border-color);border-radius:10px;">Abhi koi memory saved nahi hai. Chat mein kuch batayein ya upar se add karein.</div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      list.forEach((fact, idx) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--bg-sidebar);border:1px solid var(--border-color);border-radius:10px;font-size:12.5px;';
+        row.innerHTML = `<span style="flex:1;word-break:break-word;color:var(--text-primary);">${escapeHtml(fact)}</span>`;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'chat-mini-btn del-btn';
+        delBtn.title = 'Delete Memory';
+        delBtn.innerHTML = ICONS.trash;
+        delBtn.onclick = () => {
+          const updated = getMemoryList().filter((_, i) => i !== idx);
+          saveMemoryList(updated);
+        };
+        row.appendChild(delBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function addManualMemoryFact() {
+      const input = document.getElementById('newMemoryFactInput');
+      const val = (input?.value || '').trim();
+      if (!val) return;
+      const list = getMemoryList();
+      list.push(val);
+      saveMemoryList(list);
+      input.value = '';
+    }
+
+    function clearAllMemories() {
+      if (!getMemoryList().length) return;
+      if (!confirm('Saari saved AI memories delete karni hain?')) return;
+      saveMemoryList([]);
+    }
+
+    function openSettingsModal() {
+      document.getElementById('customMemoryInput').value = localStorage.getItem('kovex_custom_memory') || '';
+      renderMemoryChips();
+      document.getElementById('settingsModal').style.display = 'flex';
+    }
+
     function saveSettings() {
+      const pendingInput = document.getElementById('newMemoryFactInput');
+      if (pendingInput && pendingInput.value.trim()) {
+        addManualMemoryFact();
+      }
       localStorage.setItem('kovex_persona', document.getElementById('personaSelect').value);
-      localStorage.setItem('kovex_custom_memory', document.getElementById('customMemoryInput').value.trim());
       localStorage.setItem('kovex_temp', document.getElementById('tempSlider').value);
       closeModal('settingsModal');
     }
@@ -2376,6 +2461,41 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       if (container) container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
     }
 
+    function formatFileWithLineNumbers(rawText, fileName) {
+      const MAX_CHARS = 6500;
+      const isTruncated = rawText.length > MAX_CHARS;
+      const sliced = rawText.slice(0, MAX_CHARS);
+      const lines = sliced.split('\n');
+      const totalLines = rawText.split('\n').length;
+      const numbered = lines.map((line, i) => `${i + 1} | ${line}`).join('\n');
+      const meta = `File: ${fileName} | Total Lines: ${totalLines}${isTruncated ? ` (Showing first ${lines.length} lines to stay within Groq 8000 TPM limit)` : ''}`;
+      return `${meta}\n${numbered}`;
+    }
+
+    async function extractPdfPlainText(arrayBuffer) {
+      if (typeof pdfjsLib === 'undefined') {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://cloudflare.com';
+          s.onload = resolve;
+          s.onerror = () => reject(new Error('PDF reader load nahi hua. Internet check karein.'));
+          document.head.appendChild(s);
+        });
+      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let fullText = '';
+      const maxPages = Math.min(pdf.numPages, 12);
+      for (let p = 1; p <= maxPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const pageText = content.items.map(it => it.str).join(' ');
+        fullText += `\n--- Page ${p} ---\n${pageText}`;
+        if (fullText.length >= 6500) break;
+      }
+      return fullText.trim();
+    }
+
     function handleFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -2386,7 +2506,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxDim = 768;
+            const maxDim = 896;
             let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
@@ -2395,21 +2515,44 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
             canvas.width = w;
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            attachedImageBase64 = canvas.toDataURL('image/jpeg', 0.72);
+            attachedImageBase64 = canvas.toDataURL('image/jpeg', 0.78);
             attachedFileName = file.name;
             attachedFileContent = '';
-            document.getElementById('fileNameDisplay').textContent = '🖼️ ' + file.name;
+            document.getElementById('fileNameDisplay').textContent = `🖼️ ${file.name} (${w}×${h})`;
             document.getElementById('filePreviewBar').style.display = 'flex';
           };
           img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
+      } else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+        document.getElementById('fileNameDisplay').textContent = `⏳ Reading PDF: ${file.name}...`;
+        document.getElementById('filePreviewBar').style.display = 'flex';
+        reader.onload = async (ev) => {
+          try {
+            const extracted = await extractPdfPlainText(ev.target.result);
+            if (!extracted) {
+              clearAttachedFile();
+              return alert('Is PDF mein readable text nahi mila (yeh scanned image PDF ho sakti hai).');
+            }
+            attachedFileName = file.name;
+            attachedFileContent = extracted.slice(0, 6500);
+            attachedImageBase64 = '';
+            const lineCount = attachedFileContent.split('\n').length;
+            document.getElementById('fileNameDisplay').textContent = `📕 ${file.name} (${lineCount} lines)`;
+          } catch (err) {
+            clearAttachedFile();
+            alert('PDF read error: ' + err.message);
+          }
+        };
+        reader.readAsArrayBuffer(file);
       } else {
         reader.onload = (ev) => {
+          const rawStr = String(ev.target.result || '');
+          const lineCount = rawStr.split('\n').length;
           attachedFileName = file.name;
-          attachedFileContent = String(ev.target.result || '').slice(0, 15000);
+          attachedFileContent = rawStr.slice(0, 6500);
           attachedImageBase64 = '';
-          document.getElementById('fileNameDisplay').textContent = file.name;
+          document.getElementById('fileNameDisplay').textContent = `📄 ${file.name} (${lineCount} lines)`;
           document.getElementById('filePreviewBar').style.display = 'flex';
         };
         reader.readAsText(file);
@@ -2577,7 +2720,8 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
             formData.append('model', 'whisper-large-v3-turbo');
             formData.append('prompt', 'Transcribe in natural Hinglish (Roman Hindi and English).');
 
-            const res = await fetch('https://groq.com', {
+            const whisperEndpoint = 'https://' + 'api.' + 'groq.com' + '/openai/v1/audio/transcriptions';
+            const res = await fetch(whisperEndpoint, {
               method: 'POST',
               headers: { 'Authorization': `Bearer ${apiKey}` },
               body: formData
@@ -3089,7 +3233,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           return;
         }
         const part = encodeURIComponent(chunks[idx++].trim());
-        const ttsUrl = `https://google.com{part}`;
+        const ttsUrl = 'https://' + 'translate.' + 'google.com' + '/translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q=' + part;
         const audio = new Audio(ttsUrl);
         activeTtsAudio = audio;
         audio.onended = playNextChunk;
@@ -3144,65 +3288,45 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       sendMessage();
     }
 
-    /* Format Thinking (<think>...</think>) + Answer cleanly */
+    /* Strip <think> blocks completely and render clean Markdown */
     function formatFinalResponseWithThinking(rawText, isStillThinking = false) {
-      const text = String(rawText || '');
-      const thinkStart = text.indexOf('<think>');
-      if (thinkStart === -1) {
-        return typeof marked !== 'undefined' ? marked.parse(text) : escapeHtml(text);
+      let text = String(rawText || '');
+      text = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+      if (text.includes('<think>')) {
+        text = text.slice(0, text.indexOf('<think>')).trim();
       }
-      const thinkEnd = text.indexOf('</think>');
-      let thoughtPart = '';
-      let answerPart = '';
-
-      if (thinkEnd !== -1) {
-        thoughtPart = text.slice(thinkStart + 7, thinkEnd).trim();
-        answerPart = text.slice(thinkEnd + 8).trim();
-      } else {
-        thoughtPart = text.slice(thinkStart + 7).trim();
+      if (!text && isStillThinking) {
+        return `<div class="meta-thinking-wrap"><svg class="meta-thinking-spinner" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#kovexSpinGrad)"/></svg><span>Thinking...</span></div>`;
       }
-
-      const isActiveThinking = (thinkEnd === -1 && isStillThinking);
-      const label = isActiveThinking ? 'Thinking...' : 'Thought Process';
-      const openAttr = isActiveThinking ? 'open' : '';
-      const spinnerClass = isActiveThinking ? 'thinking-kovex-spin' : 'thinking-kovex-static';
-      const thinkHtml = thoughtPart
-        ? `<details class="thinking-box" ${openAttr}>
-            <summary>
-              <svg class="${spinnerClass}" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#kovexSpinGrad)"/>
-              </svg>
-              <span>${label}</span>
-            </summary>
-            <div class="thinking-content">${escapeHtml(thoughtPart)}</div>
-          </details>`
-        : '';
-
-      const answerHtml = answerPart
-        ? (typeof marked !== 'undefined' ? marked.parse(answerPart) : escapeHtml(answerPart))
-        : '';
-
-      return thinkHtml + answerHtml;
+      return typeof marked !== 'undefined' ? marked.parse(text) : escapeHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
     }
 
-    /* Intelligent Auto-Switch Router (Active Groq Free Tier Models) */
-    function resolveSmartModel(userText) {
+    /* Intelligent Intent-Based Router + Adaptive Temperature */
+    function resolveSmartModel(userText, hasAttachedFile = false) {
+      const userTemp = parseFloat(localStorage.getItem('kovex_temp') || '0.7');
       const selected = document.getElementById('modelSelect').value;
       if (selected !== 'auto') {
-        return { model: selected, modeLabel: selected, effort: 'medium' };
+        return { model: selected, modeLabel: selected, effort: 'medium', temp: userTemp, isReasoning: true };
       }
 
       const lower = userText.toLowerCase().trim();
-      const needsDeepThinking = /(why|how|solve|math|logic|reason|think|step by step|architecture|debug|algorithm|prove|compare|plan|strategy|kyun|kaise|samjhao|soch|calculation)/i.test(lower) || userText.length > 140;
-      const needsCoding = /(code|html|css|js|javascript|python|react|api|sql|bug|function|script|app|website)/i.test(lower);
+      const needsCoding = hasAttachedFile || /(code|html|css|js|javascript|python|react|api|sql|bug|error|fix|function|script|app|website|json|regex|android|capacitor)/i.test(lower);
+      const needsDeepThinking = /(why|how|solve|math|logic|reason|think|step by step|architecture|debug|algorithm|prove|compare|plan|strategy|derive|equation|kyun|kaise|samjhao|soch|calculation|difference between)/i.test(lower) || userText.length > 150;
+      const isCreative = /(story|poem|shayari|caption|script|youtube|hook|idea|brainstorm|kahani|joke|roast)/i.test(lower);
 
-      if (needsDeepThinking || needsCoding) {
-        return { model: 'openai/gpt-oss-120b', modeLabel: 'Auto · Deep Think 120B', effort: 'high' };
+      if (needsCoding) {
+        return { model: 'openai/gpt-oss-120b', modeLabel: 'Auto · Code Think 120B', effort: 'high', temp: 0.25, isReasoning: true };
       }
-      if (userText.length < 35 && /^(hi|hello|hey|hii|kya hal|kaise ho|thanks|ok|bye|namaste)/i.test(lower)) {
-        return { model: 'openai/gpt-oss-20b', modeLabel: 'Auto · Instant 20B', effort: 'low' };
+      if (needsDeepThinking) {
+        return { model: 'openai/gpt-oss-120b', modeLabel: 'Auto · Deep Think 120B', effort: 'high', temp: 0.35, isReasoning: true };
       }
-      return { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Qwen 27B', effort: 'medium' };
+      if (isCreative) {
+        return { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Creative Qwen 27B', effort: 'low', temp: Math.min(1.0, userTemp + 0.15), isReasoning: false };
+      }
+      if (userText.length < 35 && /^(hi|hello|hey|hii|kya hal|kaise ho|thanks|thank you|ok|okay|bye|namaste|salam)/i.test(lower)) {
+        return { model: 'openai/gpt-oss-20b', modeLabel: 'Auto · Instant 20B', effort: 'low', temp: 0.6, isReasoning: false };
+      }
+      return { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Qwen 27B', effort: 'low', temp: userTemp, isReasoning: false };
     }
 
     let isWebSearchEnabled = false;
@@ -3215,6 +3339,35 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       Sports: 'https://google.com',
       Business: 'https://google.com'
     };
+
+    /* Direct CORS XML RSS Fetcher (No rss2json rate limit) */
+    async function fetchGoogleRssItems(rssUrl, limit = 10) {
+      const proxies = [
+        'https://' + 'api.' + 'allorigins.win' + '/raw?url=' + encodeURIComponent(rssUrl),
+        'https://' + 'corsproxy.io' + '/?' + encodeURIComponent(rssUrl)
+      ];
+
+      for (const proxyUrl of proxies) {
+        try {
+          const res = await fetch(proxyUrl);
+          if (!res.ok) continue;
+          const xmlText = await res.text();
+          if (!xmlText || !xmlText.includes('<item>')) continue;
+
+          const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+          const nodes = Array.from(doc.querySelectorAll('item')).slice(0, limit);
+          if (nodes.length) {
+            return nodes.map(node => ({
+              title: node.querySelector('title')?.textContent || '',
+              link: node.querySelector('link')?.textContent || rssUrl,
+              pubDate: node.querySelector('pubDate')?.textContent || '',
+              source: node.querySelector('source')?.textContent || ''
+            }));
+          }
+        } catch (e) {}
+      }
+      return [];
+    }
 
     function renderNewsCategoryTabs() {
       const tabsWrap = document.getElementById('newsCategoryTabs');
@@ -3245,9 +3398,6 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
     }
 
     function closeWebSearchScreen() {
-      isWebSearchEnabled = false;
-      const btn = document.getElementById('webSearchBtn');
-      if (btn) btn.classList.remove('web-active');
       closeModal('webNewsModal');
     }
 
@@ -3259,41 +3409,38 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       statusEl.textContent = `Fetching ${selectedNewsCategory} live headlines...`;
       container.innerHTML = '';
 
-      try {
-        const feedUrl = NEWS_FEEDS[selectedNewsCategory] || NEWS_FEEDS.Top;
-        const apiUrl = 'https://rss2json.com' + encodeURIComponent(feedUrl);
-        const res = await fetch(apiUrl);
-        const data = await res.json();
+      const feedUrl = NEWS_FEEDS[selectedNewsCategory] || NEWS_FEEDS.Top;
+      const items = await fetchGoogleRssItems(feedUrl, 12);
 
-        if (data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
-          statusEl.textContent = `${selectedNewsCategory} News — Kisi bhi headline par tap karke AI se detail poochein:`;
-          data.items.slice(0, 12).forEach(item => {
-            const cleanTitle = (item.title || '').replace(/\s-\s[^-]+$/, '');
-            const sourceName = (item.title || '').match(/\s-\s([^-]+)$/)?.[1] || selectedNewsCategory;
-            const pubDate = item.pubDate
-              ? new Date(item.pubDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-              : '';
+      if (items.length) {
+        statusEl.textContent = `${selectedNewsCategory} News — Kisi bhi headline par tap karke AI se detail poochein:`;
+        items.forEach(item => {
+          const cleanTitle = (item.title || '').replace(/\s-\s[^-]+$/, '');
+          const sourceName = item.source || (item.title || '').match(/\s-\s([^-]+)$/)?.[1] || selectedNewsCategory;
+          const pubDate = item.pubDate
+            ? new Date(item.pubDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            : '';
 
-            const card = document.createElement('div');
-            card.className = 'prompt-lib-card';
-            card.style.gap = '4px';
-            card.innerHTML = `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <span class="prompt-lib-badge">${escapeHtml(sourceName)}</span>
-                <span style="font-size:11px;color:var(--text-secondary);">${escapeHtml(pubDate)}</span>
-              </div>
-              <div class="prompt-lib-title" style="font-size:13.5px;line-height:1.4;">${escapeHtml(cleanTitle)}</div>
-              <div class="prompt-lib-desc">Ask Kovex AI for summary & analysis</div>
-            `;
-            card.onclick = () => {
-              closeModal('webNewsModal');
-              usePrompt(`Is latest news ke baare mein detail mein batao aur explain karo: "${cleanTitle}"`);
-            };
-            container.appendChild(card);
-          });
-          return;
-        }
-      } catch (e) {}
+          const card = document.createElement('div');
+          card.className = 'prompt-lib-card';
+          card.style.gap = '4px';
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="prompt-lib-badge">${escapeHtml(sourceName)}</span>
+              <span style="font-size:11px;color:var(--text-secondary);">${escapeHtml(pubDate)}</span>
+            </div>
+            <div class="prompt-lib-title" style="font-size:13.5px;line-height:1.4;">${escapeHtml(cleanTitle)}</div>
+            <div class="prompt-lib-desc">Ask Kovex AI for summary & analysis</div>
+          `;
+          card.onclick = () => {
+            isWebSearchEnabled = true;
+            closeModal('webNewsModal');
+            usePrompt(`Is latest news ke baare mein detail mein batao aur explain karo: "${cleanTitle}"`);
+          };
+          container.appendChild(card);
+        });
+        return;
+      }
 
       statusEl.textContent = 'Live news load nahi ho payi — upar search box mein koi bhi topic likh kar search karein.';
     }
@@ -3303,45 +3450,54 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       const query = (qInput?.value || '').trim();
       if (!query) return;
       qInput.value = '';
+      isWebSearchEnabled = true;
+      const btn = document.getElementById('webSearchBtn');
+      if (btn) btn.classList.add('web-active');
       closeModal('webNewsModal');
       usePrompt(query);
     }
 
-    /* Real-Time Dual Web Search (DuckDuckGo + Wikipedia Parallel Engine) */
+    /* Real-Time Google News Web Search + Wikipedia Engine with Citations */
     async function fetchLiveWebContext(query) {
       try {
         const cleanQ = encodeURIComponent(query.slice(0, 140));
-        const wikiUrl = 'https://' + 'en.wikipedia.org' + '/w/api.php?action=query&list=search&srsearch=' + cleanQ + '&utf8=&format=json&origin=*&srlimit=3';
-        const ddgUrl = 'https://duckduckgo.com' + cleanQ + '&format=json&no_html=1&skip_disambig=1';
+        const newsSearchUrl = `https://google.com{cleanQ}&hl=en-IN&gl=IN&ceid=IN:en`;
+        const wikiUrl = 'https://' + 'en.wikipedia.org' + '/w/api.php?action=query&list=search&srsearch=' + cleanQ + '&utf8=&format=json&origin=*&srlimit=2';
 
-        const [wikiRes, ddgRes] = await Promise.allSettled([
-          fetch(wikiUrl).then(r => r.json()),
-          fetch(ddgUrl).then(r => r.json())
+        const [newsItems, wikiRes] = await Promise.allSettled([
+          fetchGoogleRssItems(newsSearchUrl, 4),
+          fetch(wikiUrl).then(r => r.json())
         ]);
 
         let results = [];
+        let sources = [];
 
-        if (ddgRes.status === 'fulfilled' && ddgRes.value) {
-          const ddg = ddgRes.value;
-          if (ddg.AbstractText) {
-            results.push(`Instant Summary (${ddg.Heading || 'Web'}): ${ddg.AbstractText}`);
-          }
-          if (Array.isArray(ddg.RelatedTopics)) {
-            ddg.RelatedTopics.slice(0, 2).forEach(t => {
-              if (t && t.Text) results.push(`Related Info: ${t.Text}`);
-            });
-          }
-        }
-
-        if (wikiRes.status === 'fulfilled' && wikiRes.value?.query?.search) {
-          wikiRes.value.query.search.forEach((it, idx) => {
-            results.push(`Wiki ${idx + 1} (${it.title}): ${it.snippet.replace(/<[^>]+>/g, '')}`);
+        if (newsItems.status === 'fulfilled' && Array.isArray(newsItems.value)) {
+          newsItems.value.forEach((it) => {
+            const idx = sources.length + 1;
+            const title = (it.title || 'Web News').slice(0, 80);
+            const url = it.link || `https://google.com{cleanQ}`;
+            const dateStr = it.pubDate ? ` (${it.pubDate.slice(0, 16)})` : '';
+            sources.push({ index: idx, title, url });
+            results.push(`[${idx}] ${title}${dateStr}: ${it.title}`);
           });
         }
 
-        return results.length ? results.join('\n') : '';
+        if (wikiRes.status === 'fulfilled' && wikiRes.value?.query?.search) {
+          wikiRes.value.query.search.forEach((it) => {
+            const idx = sources.length + 1;
+            const url = `https://wikipedia.org{encodeURIComponent(it.title.replace(/ /g, '_'))}`;
+            sources.push({ index: idx, title: `${it.title} - Wikipedia`, url });
+            results.push(`[${idx}] ${it.title}: ${it.snippet.replace(/<[^>]+>/g, '')}`);
+          });
+        }
+
+        return {
+          contextText: results.length ? results.join('\n') : '',
+          sources
+        };
       } catch (e) {
-        return '';
+        return { contextText: '', sources: [] };
       }
     }
 
@@ -3383,14 +3539,15 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       const rawUserText = input.value.trim();
       if (!rawUserText && !attachedFileContent && !attachedImageBase64) return;
 
-      let aiPayloadText = rawUserText || (attachedImageBase64 ? 'Describe and analyze this image in detail.' : '');
+      let aiPayloadText = rawUserText || (attachedImageBase64 ? 'Analyze this image thoroughly: read any visible text/code accurately, explain key details, and solve or answer anything shown.' : '');
       const savedFileName = attachedFileName;
       const savedFileRaw = attachedFileContent;
       const savedImageUrl = attachedImageBase64;
 
       if (attachedFileContent || attachedImageBase64) {
         if (attachedFileContent) {
-          aiPayloadText = `${rawUserText || 'Please review this attached file:'}\n\n[Attached File: ${attachedFileName}]\n\`\`\`\n${attachedFileContent}\n\`\`\``;
+          const structuredFile = formatFileWithLineNumbers(attachedFileContent, attachedFileName);
+          aiPayloadText = `${rawUserText || 'Please analyze this attached file thoroughly and reference exact line numbers where relevant:'}\n\n[Attached File: ${attachedFileName}]\n\`\`\`\n${structuredFile}\n\`\`\``;
         }
         clearAttachedFile();
       }
@@ -3439,13 +3596,15 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
 
       const lastMsgObj = currentChat.messages[currentChat.messages.length - 1] || {};
       const lastUserPrompt = lastMsgObj.content || '';
+      const hasFile = Boolean(lastMsgObj.fileName || lastMsgObj.fileRaw);
       const route = lastMsgObj.imageUrl
-      ? { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Vision 27B', effort: 'medium' }
-      : resolveSmartModel(lastUserPrompt);
+        ? { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Vision 27B', effort: 'none', temp: 0.4, isReasoning: false }
+        : resolveSmartModel(lastUserPrompt, hasFile);
 
-    let activeModel = route.model;
-    let activeBadgeLabel = route.modeLabel;
-    let activeEffort = route.effort || 'medium';
+      let activeModel = route.model;
+      let activeBadgeLabel = route.modeLabel;
+      let activeEffort = route.effort || 'medium';
+      const adaptiveTemp = route.temp !== undefined ? route.temp : parseFloat(localStorage.getItem('kovex_temp') || '0.7');
 
       const msgDiv = appendMessageUI('assistant', '', null, null, true, activeBadgeLabel);
       const mdBody = msgDiv.querySelector('.md-body');
@@ -3455,6 +3614,13 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       let displayedText = '';
       let streamDone = false;
       let userAborted = false;
+      const streamStartTime = performance.now();
+      let firstTokenTime = 0;
+      let stallTimedOut = false;
+      let stallTimer = setTimeout(() => {
+        stallTimedOut = true;
+        abortController?.abort();
+      }, 25000);
 
       let autoScrollEnabled = true;
       const onUserScroll = () => {
@@ -3477,29 +3643,41 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           }
 
           const backlog = rawBuffer.length - displayedText.length;
-          const renderInterval = displayedText.length > 3500 ? 70 : displayedText.length > 1500 ? 40 : 16;
+          // Controlled 32ms pacing so the neon scramble decoder is clearly visible
+          const renderInterval = 32;
 
-          if (backlog > 0 && (now - lastRenderTime >= renderInterval || streamDone)) {
+          if (backlog > 0 && (now - lastRenderTime >= renderInterval)) {
             lastRenderTime = now;
 
-            // 60fps Sub-Chunk Catch-Up: Bade API chunks ko smoothly split karein bina delay ke
-            const step = streamDone
-              ? backlog
-              : backlog > 120
-                ? Math.ceil(backlog * 0.45)
-                : Math.max(4, Math.ceil(backlog * 0.35));
-
+            // Reveal only 2 to 4 characters per tick even after stream finishes
+            const step = backlog > 600 ? 6 : backlog > 200 ? 4 : Math.max(1, Math.min(3, backlog));
             displayedText = rawBuffer.slice(0, displayedText.length + step);
 
-            // Stream hote waqt hidden system tags ([SAVE_MEMORY] / [FOLLOWUPS]) ko hide rakhein
             const cleanLiveText = displayedText
               .replace(/\[(?:SAVE_MEMORY|FOLLOWUPS):[^\]]*\]?/gi, '')
               .trimEnd();
 
-            const liveHtml = formatFinalResponseWithThinking(cleanLiveText, true);
-            mdBody.innerHTML = liveHtml + '<span class="typing-cursor"></span>';
+            const isStillRevealing = displayedText.length < rawBuffer.length;
+            let liveHtml = '';
 
-            // Live Syntax Highlighting & Code Header during streaming
+            if (isStillRevealing && cleanLiveText.length > 2) {
+              const glyphPool = '*#5>@$%&!?01X';
+              const tailLen = Math.min(9, cleanLiveText.length);
+              const stablePart = cleanLiveText.slice(0, -tailLen);
+              const rawTail = cleanLiveText.slice(-tailLen);
+              const scrambledTail = rawTail.split('').map(ch =>
+                /\s|[`*#>\-\[\]().,!?:]/.test(ch)
+                  ? ch
+                  : glyphPool[Math.floor(Math.random() * glyphPool.length)]
+              ).join('');
+
+              liveHtml = formatFinalResponseWithThinking(stablePart, true) +
+                `<span class="scramble-glitch">${escapeHtml(scrambledTail)}</span>`;
+            } else {
+              liveHtml = formatFinalResponseWithThinking(cleanLiveText, true);
+            }
+
+            mdBody.innerHTML = liveHtml + '<span class="typing-cursor"></span>';
             enhanceCodeBlocks(msgDiv);
 
             if (autoScrollEnabled) {
@@ -3522,10 +3700,13 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       try {
         const persona = localStorage.getItem('kovex_persona') || 'auto_hinglish';
         const customMemory = (localStorage.getItem('kovex_custom_memory') || '').trim();
-        const temp = parseFloat(localStorage.getItem('kovex_temp') || '0.7');
+        const temp = adaptiveTemp;
+        const reasoningBoost = route.isReasoning
+          ? '\n\nREASONING PROTOCOL: Break complex logic, math, and code problems into clear step-by-step checks before giving the final verified answer.'
+          : '';
 
         const personaPrompts = {
-          auto_hinglish: `CRITICAL TONE & LANGUAGE RULE: Automatically mirror the user's exact conversational tone, energy, formality, and slang in a deeply realistic, human-like way. By default, respond in natural everyday Hinglish (Hindi + English written in Roman script), unless the user explicitly writes purely in English or requests another language. Format answers cleanly for mobile reading like ChatGPT/Gemini: use clear headings, structured bullet lists with bold labels, and short readable paragraphs. Avoid wide 3+ column markdown tables unless specifically requested.`,
+          auto_hinglish: `CRITICAL TONE, EMOJI & LANGUAGE RULE: Automatically mirror the user's exact conversational tone, energy, formality, and slang in a deeply realistic, human-like way. ALWAYS include natural, expressive emojis (like 🚀, ✨, 💡, 🔥, 👨‍💻, 😄, ✅) naturally in your headings, bullet points, and replies by default so conversations feel lively and friendly. Respond in natural everyday Hinglish (Hindi + English written in Roman script), unless the user explicitly writes purely in English or requests another language. Format answers cleanly for mobile reading like ChatGPT/Gemini: use clear headings, structured bullet lists with bold labels, and short readable paragraphs.`,
           coder: 'You are a 10x Senior Software Engineer. Think carefully about edge cases, then write clean, well-explained, production-grade code.',
           teacher: 'Explain concepts step-by-step in easy Hinglish with clear headings and relatable real-world examples.',
           professional: 'Respond in clear, polished, well-structured English.'
@@ -3538,10 +3719,12 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         const autoMemoryRule = `\n\nAUTO-MEMORY SYSTEM: If the user reveals an important lasting fact about themselves (name, profession, city, coding skills, goals, or preferences like "yaad rakhna" / "remember"), append a hidden tag at the very end of your response in this exact format: [SAVE_MEMORY: short fact here]. Do NOT mention this tag in your text.\n\nFOLLOW-UP SUGGESTIONS RULE: At the very end of your reply, add 2 short, helpful next-question chips in this exact format: [FOLLOWUPS: Question 1 | Question 2].`;
 
         let webContextBlock = '';
+        let webSources = [];
         if (isWebSearchEnabled && lastUserPrompt) {
           const webData = await fetchLiveWebContext(lastUserPrompt);
-          if (webData) {
-            webContextBlock = `\n\nLIVE WEB SEARCH RESULTS (Use these facts to answer accurately):\n${webData}`;
+          if (webData && webData.contextText) {
+            webSources = webData.sources || [];
+            webContextBlock = `\n\nLIVE WEB SEARCH RESULTS (Cite facts using [1], [2], etc. matching these numbered sources):\n${webData.contextText}`;
           }
         }
 
@@ -3555,15 +3738,22 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-            model: modelToTry,
-            temperature: temp,
-            reasoning_effort: activeEffort,
-            stream: true,
-            messages: [
-                { role: 'system', content: `${CREATOR_SYSTEM_PROMPT}\n\nStyle & Tone Preference: ${personaPrompts[persona] || personaPrompts.auto_hinglish}${memoryBlock}${autoMemoryRule}${webContextBlock}` },
-                ...currentChat.messages.map((m, i) => {
-                  const cleanHistoryContent = String(m.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-                  if (m.imageUrl && i === currentChat.messages.length - 1) {
+              model: modelToTry,
+              temperature: temp,
+              max_tokens: 2048,
+              ...(modelToTry.includes('qwen') ? { reasoning_effort: 'none' } : modelToTry.includes('gpt-oss') ? { reasoning_effort: 'low' } : {}),
+              stream: true,
+              messages: [
+                {
+                  role: 'system',
+                  content: `${CREATOR_SYSTEM_PROMPT}\n\nStyle & Tone Preference: ${personaPrompts[persona] || personaPrompts.auto_hinglish}${reasoningBoost}${memoryBlock}${autoMemoryRule}${webContextBlock}`
+                },
+                ...currentChat.messages.slice(-8).map((m, idx, arr) => {
+                  let cleanHistoryContent = String(m.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+                  if (idx < arr.length - 1 && cleanHistoryContent.length > 1500) {
+                    cleanHistoryContent = cleanHistoryContent.slice(0, 1500) + '\n...[earlier content trimmed]';
+                  }
+                  if (m.imageUrl && idx === arr.length - 1) {
                     return {
                       role: 'user',
                       content: [
@@ -3606,6 +3796,12 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
+          clearTimeout(stallTimer);
+          stallTimer = setTimeout(() => {
+            stallTimedOut = true;
+            abortController?.abort();
+          }, 15000);
+          if (!firstTokenTime) firstTokenTime = performance.now();
           buffer += decoder.decode(value, { stream: true });
           const lines = buffer.split('\n');
           buffer = lines.pop() || '';
@@ -3634,11 +3830,14 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       } catch (err) {
         if (err.name === 'AbortError') {
           userAborted = true;
-          rawBuffer = displayedText || rawBuffer || '(Generation stopped)';
+          rawBuffer = stallTimedOut
+            ? (displayedText ? `${displayedText}\n\n*(Network slow — stream timed out)*` : '**Timeout:** Network bahut slow hai, kripya dubara try karein.')
+            : (displayedText || rawBuffer || '(Generation stopped)');
         } else {
           rawBuffer = `**Error:** ${err.message}`;
         }
       } finally {
+        clearTimeout(stallTimer);
         streamDone = true;
         await smoothRenderPromise;
         isGenerating = false;
@@ -3650,11 +3849,9 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         if (memMatch && memMatch[1]) {
           const newFact = memMatch[1].trim();
           finalText = finalText.replace(memMatch[0], '').trim();
-          const existingMem = (localStorage.getItem('kovex_custom_memory') || '').trim();
-          if (!existingMem.toLowerCase().includes(newFact.toLowerCase())) {
-            const updatedMem = existingMem ? `${existingMem}\n• ${newFact}` : `• ${newFact}`;
-            localStorage.setItem('kovex_custom_memory', updatedMem);
-          }
+          const currentList = getMemoryList();
+          currentList.push(newFact);
+          saveMemoryList(currentList);
           memorySavedBadge = `<div class="model-tag" style="color:var(--accent-solid);border-color:rgba(124,58,237,0.35);"><span>🧠 Memory updated</span></div>`;
         }
 
@@ -3665,7 +3862,11 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         const metaRow = msgDiv.querySelector('.model-meta-row');
         if (metaRow) {
           const cleanForTime = finalText.replace(/<think>[\s\S]*?<\/think>/g, '');
-          metaRow.insertAdjacentHTML('beforeend', '<div class="model-tag">' + ICONS.clock + '<span>' + calcReadingTime(cleanForTime) + '</span></div>' + memorySavedBadge);
+          const elapsedSec = Math.max(0.2, (performance.now() - (firstTokenTime || streamStartTime)) / 1000);
+          const estOutputTokens = Math.max(1, Math.round(finalText.length / 4));
+          const tokensPerSec = Math.round(estOutputTokens / elapsedSec);
+          const speedBadge = `<div class="model-tag">${ICONS.bolt}<span>${tokensPerSec} t/s</span></div>`;
+          metaRow.insertAdjacentHTML('beforeend', speedBadge + '<div class="model-tag">' + ICONS.clock + '<span>' + calcReadingTime(cleanForTime) + '</span></div>' + memorySavedBadge);
         }
 
         let followUpsHtml = '';
@@ -3680,10 +3881,21 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           }
         }
 
+        let citationsHtml = '';
+        if (typeof webSources !== 'undefined' && Array.isArray(webSources) && webSources.length > 0) {
+          const links = webSources.map(function(s) {
+            return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer" class="followup-chip" style="text-decoration:none;font-size:11px;padding:4px 10px;"><span>[' + s.index + '] ' + escapeHtml(s.title) + ' ↗</span></a>';
+          }).join('');
+          citationsHtml = '<div style="margin-top:10px;"><div style="font-size:11px;font-weight:700;color:var(--text-secondary);margin-bottom:5px;">Sources:</div><div class="followup-row" style="margin-top:0;">' + links + '</div></div>';
+        }
+
         const newIdx = currentChat.messages.length;
         currentChat.messages.push({ role: 'assistant', content: finalText, feedback: null, usedModel: activeBadgeLabel });
         localStorage.setItem('kovex_premium_chats', JSON.stringify(chats));
-        msgDiv.querySelector('.ai-wrapper').insertAdjacentHTML('beforeend', buildActionBar(newIdx, null) + followUpsHtml);
+        const wrapperEl = msgDiv.querySelector('.ai-wrapper');
+        if (wrapperEl) {
+          wrapperEl.insertAdjacentHTML('beforeend', citationsHtml + buildActionBar(newIdx, null) + followUpsHtml);
+        }
 
         if (currentChat.messages.length === 2 && lastUserPrompt) {
           generateSmartChatTitle(currentChat.id, lastUserPrompt);
