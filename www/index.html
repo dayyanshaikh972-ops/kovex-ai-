@@ -26,7 +26,7 @@
   <script defer src="https://cloudflare.com"></script>
 
   <style>
-    /* Default Light Theme (Preserved & Refined) */
+    /* Default Light Theme (Clean Royal Blue & Cyan) */
     :root, [data-theme="light"] {
       --bg-main: #ffffff;
       --bg-sidebar: #f8fafc;
@@ -35,9 +35,9 @@
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --border-color: rgba(15, 23, 42, 0.09);
-      --accent-grad: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
-      --accent-solid: #7c3aed;
-      --glow-shadow: 0 8px 28px rgba(124, 58, 237, 0.16);
+      --accent-grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
+      --accent-solid: #2563eb;
+      --glow-shadow: 0 8px 28px rgba(37, 99, 235, 0.16);
       --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       --gemini-code-bg: #f0f4f9;
       --gemini-code-header: #e4eaf3;
@@ -54,7 +54,7 @@
       --text-primary: #f1f3f5;
       --text-secondary: #9aa0a6;
       --border-color: rgba(255, 255, 255, 0.08);
-      --accent-grad: linear-gradient(135deg, #0064e0 0%, #3b82f6 50%, #8b5cf6 100%);
+      --accent-grad: linear-gradient(135deg, #0064e0 0%, #2563eb 55%, #0ea5e9 100%);
       --accent-solid: #3b82f6;
       --glow-shadow: 0 8px 26px rgba(59, 130, 246, 0.22);
       --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -223,7 +223,7 @@
       transform: translateX(-50%);
       width: 760px;
       height: 320px;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.11) 0%, rgba(37, 99, 235, 0.06) 45%, transparent 75%);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.11) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 75%);
       filter: blur(55px);
       pointer-events: none;
       z-index: 0;
@@ -238,8 +238,8 @@
     /* Custom Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.25); border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.45); }
+    ::-webkit-scrollbar-thumb { background: rgba(37, 99, 235, 0.25); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.45); }
 
     /* Sidebar Backdrop for Mobile (Zero-Lag GPU Opacity) */
     .sidebar-backdrop {
@@ -591,8 +591,8 @@
       width: 36px;
       height: 36px;
       border-radius: 11px;
-      background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(219,39,119,0.14));
-      border: 1px solid rgba(124, 58, 237, 0.38);
+      background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(14,165,233,0.12));
+      border: 1px solid rgba(37, 99, 235, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -865,12 +865,12 @@
       width: 100%;
       min-width: 0;
    }
-   .ai-avatar {
+    .ai-avatar {
      width: 26px;
      height: 26px;
      border-radius: 8px;
-     background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(219, 39, 119, 0.14));
-     border: 1px solid rgba(124, 58, 237, 0.35);
+     background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(14, 165, 233, 0.12));
+     border: 1px solid rgba(37, 99, 235, 0.32);
      display: flex;
      align-items: center;
      justify-content: center;
@@ -1136,7 +1136,8 @@
     }
     .preview-code-btn {
       color: var(--accent-solid);
-      border-color: rgba(124, 58, 237, 0.25);
+      border-color: rgba(37, 99, 235, 0.35);
+      background: rgba(37, 99, 235, 0.08);
     }
 
     /* Grok-Style Soft Dot Cursor + Meta AI Thinking Spinner */
@@ -1711,12 +1712,12 @@
       letter-spacing: -0.025em;
     }
 
-    /* Neon Purple/Blue Glowing Scramble Decoder Characters */
+    /* Sleek Electric Blue Glowing Scramble Decoder Characters */
     .scramble-glitch {
       font-family: 'JetBrains Mono', monospace !important;
       font-weight: 700;
-      color: #8b5cf6;
-      text-shadow: 0 0 8px rgba(139, 92, 246, 0.75), 0 0 14px rgba(59, 130, 246, 0.55);
+      color: #2563eb;
+      text-shadow: 0 0 8px rgba(37, 99, 235, 0.65), 0 0 14px rgba(14, 165, 233, 0.45);
       letter-spacing: 0.02em;
     }
   </style>
@@ -1733,13 +1734,13 @@
 
   <!-- Kovex AI Logo Active Spinner Screen -->
   <div class="splash-screen" id="splashScreen">
-    <div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,rgba(37,99,235,0.14),rgba(219,39,119,0.14));border:1px solid rgba(124,58,237,0.38);display:flex;align-items:center;justify-content:center;box-shadow:var(--glow-shadow);">
+    <div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,rgba(37,99,235,0.12),rgba(14,165,233,0.12));border:1px solid rgba(37,99,235,0.35);display:flex;align-items:center;justify-content:center;box-shadow:var(--glow-shadow);">
       <svg class="meta-petal-spinner" style="width:40px;height:40px;" viewBox="0 0 24 24" fill="none">
         <defs>
           <linearGradient id="kovexSpinGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#2563eb"/>
-            <stop offset="0.5" stop-color="#7c3aed"/>
-            <stop offset="1" stop-color="#db2777"/>
+            <stop stop-color="#1d4ed8"/>
+            <stop offset="0.5" stop-color="#2563eb"/>
+            <stop offset="1" stop-color="#0284c7"/>
           </linearGradient>
         </defs>
         <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#kovexSpinGrad)"/>
@@ -1817,16 +1818,16 @@
             <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#brandGrad)"/>
             <defs>
               <linearGradient id="brandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#2563eb"/>
-                <stop offset="0.5" stop-color="#7c3aed"/>
-                <stop offset="1" stop-color="#db2777"/>
+                <stop stop-color="#1d4ed8"/>
+                <stop offset="0.5" stop-color="#2563eb"/>
+                <stop offset="1" stop-color="#0284c7"/>
               </linearGradient>
             </defs>
           </svg>
         </div>
 
-        <select class="model-select mini-smart-switch" id="modelSelect" title="Auto Smart Switch">
-          <option value="auto">Auto Smart</option>
+        <select class="model-select mini-smart-switch" id="modelSelect" style="display:none;" aria-hidden="true">
+          <option value="auto" selected>Auto Smart</option>
           <option value="openai/gpt-oss-120b">GPT-OSS 120B (Think)</option>
           <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (Think)</option>
           <option value="openai/gpt-oss-20b">GPT-OSS 20B (Fast)</option>
@@ -1834,6 +1835,10 @@
       </div>
 
       <div class="topbar-controls">
+        <button type="button" class="mini-pill" id="reasoningToggleBtn" onclick="toggleReasoningMode()" title="Toggle Thinking Mode" style="padding:4px 10px; font-size:11px; border-radius:99px; gap:5px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+          <span id="reasoningBtnLabel">Think</span>
+        </button>
         <span class="mini-pill" id="questionCounterBadge" title="Questions used in this chat" style="cursor:default; padding:4px 9px; font-size:11px; border-radius:99px;">0/30 Q</span>
       </div>
     </header>
@@ -1868,8 +1873,12 @@
 
       <div class="input-box">
         <input type="file" id="fileInput" style="display:none" accept=".pdf,.txt,.js,.jsx,.ts,.tsx,.py,.html,.htm,.css,.json,.md,.csv,.xml,.gradle,.java,.kt,.sql,.yaml,.yml,.sh,.log,image/*" onchange="handleFileUpload(event)" />
-        <button class="input-icon-btn" onclick="document.getElementById('fileInput').click()" title="Attach Code/Text File">
+        <input type="file" id="pdfInput" style="display:none" accept=".pdf,application/pdf" onchange="handleFileUpload(event)" />
+        <button class="input-icon-btn" onclick="document.getElementById('fileInput').click()" title="Attach File or Image">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </button>
+        <button class="input-icon-btn" onclick="document.getElementById('pdfInput').click()" title="Upload PDF Document">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="12" y2="11"/></svg>
         </button>
 
         <textarea id="promptInput" rows="1" placeholder="Ask Kovex AI anything..." oninput="handleInputUpdate(this)" onkeydown="handleKey(event)"></textarea>
@@ -1976,6 +1985,7 @@
     let isGenerating = false;
     let currentSandboxCode = '';
     let selectedPromptCategory = 'All';
+    let isReasoningMode = localStorage.getItem('kovex_reasoning_mode') === 'true';
 
     /* Curated In-App Prompt Templates */
     const PROMPT_TEMPLATES = [
@@ -2062,7 +2072,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
 
     /* Custom SVG Icon Set */
     const ICONS = {
-      emblem: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#msgGrad)"/><defs><linearGradient id="msgGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="0.5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs></svg>`,
+      emblem: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#msgGrad)"/><defs><linearGradient id="msgGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#1d4ed8"/><stop offset="0.5" stop-color="#2563eb"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs></svg>`,
       trash: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`,
       pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
       edit: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
@@ -2129,6 +2139,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         document.getElementById('tempSlider').value = savedTemp;
         document.getElementById('tempVal').textContent = savedTemp;
 
+        updateReasoningToggleUI();
         renderHistory();
         updateTokenCounter('');
       } catch (e) {
@@ -2373,15 +2384,46 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       });
     }
 
-    /* Live Code Previewer Sandbox */
+    /* Live Code Previewer Sandbox with True Full-Screen & Responsive Fit */
     function openCodePreview(rawCode, lang) {
       let htmlDoc = rawCode;
       const lowerLang = (lang || '').toLowerCase();
+      const autoFitInject = `
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <style>
+          * { box-sizing: border-box; }
+          html, body {
+            margin: 0 !important;
+            padding: 6px !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            overflow: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+          }
+          canvas {
+            max-width: 96vw !important;
+            max-height: 76vh !important;
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 auto !important;
+          }
+        </style>`;
+
       if (lowerLang === 'css') {
-        htmlDoc = `<!DOCTYPE html><html><head><style>${rawCode}</style></head><body><div style="padding:20px;font-family:sans-serif;"><h3>CSS Preview</h3><button>Sample Button</button><p>Sample paragraph text.</p></div></body></html>`;
+        htmlDoc = `<!DOCTYPE html><html><head>${autoFitInject}<style>${rawCode}</style></head><body><div style="padding:20px;font-family:sans-serif;"><h3>CSS Preview</h3><button>Sample Button</button><p>Sample paragraph text.</p></div></body></html>`;
       } else if (lowerLang === 'javascript' || lowerLang === 'js') {
-        htmlDoc = `<!DOCTYPE html><html><body style="font-family:monospace;padding:16px;background:#0f172a;color:#e2e8f0;"><div id="out">Running JS...</div><script>try { ${rawCode} } catch(e) { document.getElementById('out').innerText = 'Error: ' + e.message; }<\/script></body></html>`;
+        htmlDoc = `<!DOCTYPE html><html><head>${autoFitInject}</head><body style="font-family:monospace;padding:16px;background:#0f172a;color:#e2e8f0;"><div id="out">Running JS...</div><script>try { ${rawCode} } catch(e) { document.getElementById('out').innerText = 'Error: ' + e.message; }<\/script></body></html>`;
+      } else {
+        if (/<head>/i.test(htmlDoc)) {
+          htmlDoc = htmlDoc.replace(/<head>/i, `<head>${autoFitInject}`);
+        } else {
+          htmlDoc = `<!DOCTYPE html><html><head>${autoFitInject}</head><body>${htmlDoc}</body></html>`;
+        }
       }
+
       currentSandboxCode = htmlDoc;
       const frame = document.getElementById('sandboxFrame');
       frame.srcdoc = currentSandboxCode;
@@ -2472,28 +2514,181 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       return `${meta}\n${numbered}`;
     }
 
-    async function extractPdfPlainText(arrayBuffer) {
-      if (typeof pdfjsLib === 'undefined') {
-        await new Promise((resolve, reject) => {
-          const s = document.createElement('script');
-          s.src = 'https://cloudflare.com';
-          s.onload = resolve;
-          s.onerror = () => reject(new Error('PDF reader load nahi hua. Internet check karein.'));
-          document.head.appendChild(s);
+    let attachedPdfChunks = [];
+
+    function chunkDocumentText(fullText, chunkSize = 2400, overlap = 250) {
+      const clean = String(fullText || '').trim();
+      if (!clean) return [];
+      const chunks = [];
+      let start = 0;
+      let idx = 1;
+      while (start < clean.length) {
+        const end = Math.min(start + chunkSize, clean.length);
+        chunks.push({ id: idx++, text: clean.slice(start, end) });
+        if (end >= clean.length) break;
+        start += (chunkSize - overlap);
+      }
+      return chunks;
+    }
+
+    function selectRelevantPdfChunks(chunks, query, maxChars = 7200) {
+      if (!Array.isArray(chunks) || !chunks.length) return '';
+      if (chunks.length <= 3) {
+        return chunks.map(c => `[Chunk ${c.id}/${chunks.length}]\n${c.text}`).join('\n\n').slice(0, maxChars);
+      }
+      const keywords = String(query || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length > 2);
+
+      const scored = chunks.map(c => {
+        const lower = c.text.toLowerCase();
+        let score = c.id === 1 ? 2 : 0;
+        keywords.forEach(kw => {
+          if (lower.includes(kw)) score += 3;
         });
+        return { ...c, score };
+      });
+
+      const top = scored
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3)
+        .sort((a, b) => a.id - b.id);
+
+      return top.map(c => `[Chunk ${c.id}/${chunks.length}]\n${c.text}`).join('\n\n').slice(0, maxChars);
+    }
+
+     async function inflatePdfStream(uint8Data) {
+      if (typeof DecompressionStream === 'undefined') return null;
+      for (const fmt of ['deflate', 'deflate-raw']) {
+        try {
+          const ds = new DecompressionStream(fmt);
+          const writer = ds.writable.getWriter();
+          writer.write(uint8Data);
+          writer.close();
+          const buf = await new Response(ds.readable).arrayBuffer();
+          return new Uint8Array(buf);
+        } catch (e) {}
       }
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-      let fullText = '';
-      const maxPages = Math.min(pdf.numPages, 12);
-      for (let p = 1; p <= maxPages; p++) {
-        const page = await pdf.getPage(p);
-        const content = await page.getTextContent();
-        const pageText = content.items.map(it => it.str).join(' ');
-        fullText += `\n--- Page ${p} ---\n${pageText}`;
-        if (fullText.length >= 6500) break;
+      return null;
+    }
+
+    function decodeing(hex) {
+      const clean = hex.replace(/\s+/g, '');
+      if (!clean || clean.length < 2) return '';
+      let chars = '';
+      if (clean.length % 4 === 0 && /^00[2-7][0-9a-f]/i.test(clean)) {
+        for (let i = 0; i < clean.length; i += 4) {
+          const code = parseInt(clean.slice(i, i + 4), 16);
+          if (code >= 32 && code < 65534) chars += String.fromCharCode(code);
+        }
+      } else {
+        for (let i = 0; i < clean.length; i += 2) {
+          const code = parseInt(clean.slice(i, i + 2), 16);
+          if (code >= 32 && code <= 126) chars += String.fromCharCode(code);
+        }
       }
-      return fullText.trim();
+      return chars;
+    }
+
+    function decodePdfHexString(hex) {
+      const clean = hex.replace(/\s+/g, '');
+      if (!clean || clean.length < 2) return '';
+      let chars = '';
+      if (clean.length % 4 === 0 && /^00[2-7][0-9a-f]/i.test(clean)) {
+        for (let i = 0; i < clean.length; i += 4) {
+          const code = parseInt(clean.slice(i, i + 4), 16);
+          if (code >= 32 && code < 65534) chars += String.fromCharCode(code);
+        }
+      } else {
+        for (let i = 0; i < clean.length; i += 2) {
+          const code = parseInt(clean.slice(i, i + 2), 16);
+          if (code >= 32 && code <= 126) chars += String.fromCharCode(code);
+        }
+      }
+      return chars;
+    }
+
+    function parsePdfOperatorsText(streamStr) {
+      const out = [];
+      let m;
+
+      const tjParen = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g;
+      while ((m = tjParen.exec(streamStr)) !== null) out.push(m[1]);
+
+      const tjHex = /<([0-9A-Fa-f\s]+)>\s*Tj/g;
+      while ((m = tjHex.exec(streamStr)) !== null) {
+        const decoded = decodePdfHexString(m[1]);
+        if (decoded) out.push(decoded);
+      }
+
+      const tjArr = /\[([^\]]*)\]\s*TJ/g;
+      while ((m = tjArr.exec(streamStr)) !== null) {
+        const inner = m[1];
+        const tokenRegex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)|<([0-9A-Fa-f\s]+)>/g;
+        let tm;
+        let line = '';
+        while ((tm = tokenRegex.exec(inner)) !== null) {
+          if (tm[1] !== undefined) line += tm[1];
+          else if (tm[2] !== undefined) line += decodePdfHexString(tm[2]);
+        }
+        if (line) out.push(line);
+      }
+
+      return out
+        .join(' ')
+        .replace(/\\n/g, '\n')
+        .replace(/\\r/g, ' ')
+        .replace(/\\t/g, ' ')
+        .replace(/\\\(/g, '(')
+        .replace(/\\\)/g, ')')
+        .replace(/\\\\/g, '\\')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    async function extractPdfPlainText(arrayBuffer, onProgress) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const latinDecoder = new TextDecoder('latin1');
+      const rawPdf = latinDecoder.decode(bytes);
+
+      const pageMatches = rawPdf.match(/\/Type\s*\/Page\b/g);
+      const totalPages = pageMatches ? pageMatches.length : 1;
+
+      const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+      let match;
+      let streamIdx = 0;
+      const extractedParts = [];
+
+      while ((match = streamRegex.exec(rawPdf)) !== null) {
+        streamIdx++;
+        if (typeof onProgress === 'function' && streamIdx % 5 === 0) {
+          onProgress(Math.min(streamIdx, totalPages), totalPages);
+        }
+
+        const startOffset = match.index + match[0].indexOf(match[1]);
+        const endOffset = startOffset + match[1].length;
+        const sliceBytes = bytes.slice(startOffset, endOffset);
+
+        let decodedStr = '';
+        const inflated = await inflatePdfStream(sliceBytes);
+        if (inflated) {
+          decodedStr = latinDecoder.decode(inflated);
+        } else {
+          decodedStr = match[1];
+        }
+
+        if (decodedStr.includes('Tj') || decodedStr.includes('TJ')) {
+          const textPiece = parsePdfOperatorsText(decodedStr);
+          if (textPiece && textPiece.length > 2) {
+            extractedParts.push(textPiece);
+          }
+        }
+      }
+
+      const combined = extractedParts.join('\n\n').trim();
+      return { text: combined, totalPages };
     }
 
     function handleFileUpload(e) {
@@ -2518,6 +2713,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
             attachedImageBase64 = canvas.toDataURL('image/jpeg', 0.78);
             attachedFileName = file.name;
             attachedFileContent = '';
+            attachedPdfChunks = [];
             document.getElementById('fileNameDisplay').textContent = `🖼️ ${file.name} (${w}×${h})`;
             document.getElementById('filePreviewBar').style.display = 'flex';
           };
@@ -2525,20 +2721,23 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         };
         reader.readAsDataURL(file);
       } else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-        document.getElementById('fileNameDisplay').textContent = `⏳ Reading PDF: ${file.name}...`;
+        const statusEl = document.getElementById('fileNameDisplay');
+        statusEl.textContent = `⏳ Uploading & reading PDF: ${file.name}...`;
         document.getElementById('filePreviewBar').style.display = 'flex';
         reader.onload = async (ev) => {
           try {
-            const extracted = await extractPdfPlainText(ev.target.result);
+            const { text: extracted, totalPages } = await extractPdfPlainText(ev.target.result, (cur, tot) => {
+              statusEl.textContent = `⏳ Extracting PDF (${cur}/${tot} pages)...`;
+            });
             if (!extracted) {
               clearAttachedFile();
               return alert('Is PDF mein readable text nahi mila (yeh scanned image PDF ho sakti hai).');
             }
             attachedFileName = file.name;
-            attachedFileContent = extracted.slice(0, 6500);
+            attachedFileContent = extracted;
+            attachedPdfChunks = chunkDocumentText(extracted);
             attachedImageBase64 = '';
-            const lineCount = attachedFileContent.split('\n').length;
-            document.getElementById('fileNameDisplay').textContent = `📕 ${file.name} (${lineCount} lines)`;
+            statusEl.textContent = `📕 ${file.name} (${totalPages} pages · ${attachedPdfChunks.length} chunks ready)`;
           } catch (err) {
             clearAttachedFile();
             alert('PDF read error: ' + err.message);
@@ -2551,6 +2750,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           const lineCount = rawStr.split('\n').length;
           attachedFileName = file.name;
           attachedFileContent = rawStr.slice(0, 6500);
+          attachedPdfChunks = [];
           attachedImageBase64 = '';
           document.getElementById('fileNameDisplay').textContent = `📄 ${file.name} (${lineCount} lines)`;
           document.getElementById('filePreviewBar').style.display = 'flex';
@@ -2563,7 +2763,11 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       attachedFileContent = '';
       attachedFileName = '';
       attachedImageBase64 = '';
-      document.getElementById('fileInput').value = '';
+      attachedPdfChunks = [];
+      const fIn = document.getElementById('fileInput');
+      const pIn = document.getElementById('pdfInput');
+      if (fIn) fIn.value = '';
+      if (pIn) pIn.value = '';
       document.getElementById('filePreviewBar').style.display = 'none';
     }
 
@@ -2800,6 +3004,13 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
     }
 
     function startNewChat() {
+      if (isGenerating && abortController) {
+        try { abortController.abort(); } catch (e) {}
+      }
+      isGenerating = false;
+      abortController = null;
+      const sendBtn = document.getElementById('sendBtn');
+      if (sendBtn) sendBtn.innerHTML = ICONS.send;
       window.speechSynthesis?.cancel();
       currentChatId = null;
       document.getElementById('messages').innerHTML = '';
@@ -3077,12 +3288,41 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         </div>`;
     }
 
+    function applyBuiltinSyntaxColors(rawCode) {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const c = isDark
+        ? { tag: '#60a5fa', attr: '#38bdf8', str: '#34d399', kw: '#f472b6', num: '#fbbf24', com: '#6b7280' }
+        : { tag: '#1d4ed8', attr: '#0284c7', str: '#059669', kw: '#db2777', num: '#d97706', com: '#94a3b8' };
+
+      const escaped = escapeHtml(rawCode);
+      const tokenRegex = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|&lt;!--[\s\S]*?--&gt;)|(&quot;(?:\\.|[^&quot;\n])*&quot;|&#39;(?:\\.|[^&#39;\n])*&#39;|`[^`]*`)|(&lt;\/?[a-zA-Z][a-zA-Z0-9-]*)|(\/?&gt;)|\b([a-zA-Z-:]+)(?==)|\b(const|let|var|function|return|if|else|for|while|switch|case|break|new|class|extends|import|export|async|await|try|catch|throw|typeof|true|false|null|undefined)\b|\b(\d+(?:\.\d+)?)\b/g;
+
+      return escaped.replace(tokenRegex, (match, com, str, tagOpen, tagClose, attr, kw, num) => {
+        if (com) return `<span style="color:${c.com};font-style:italic;">${com}</span>`;
+        if (str) return `<span style="color:${c.str};">${str}</span>`;
+        if (tagOpen) return `<span style="color:${c.tag};font-weight:bold;">${tagOpen}</span>`;
+        if (tagClose) return `<span style="color:${c.tag};font-weight:bold;">${tagClose}</span>`;
+        if (attr) return `<span style="color:${c.attr};">${attr}</span>`;
+        if (kw) return `<span style="color:${c.kw};font-weight:bold;">${kw}</span>`;
+        if (num) return `<span style="color:${c.num};">${num}</span>`;
+        return match;
+      });
+    }
+
     /* Code Block Header, Syntax Highlighting & Live Preview Button */
     function enhanceCodeBlocks(container) {
       container.querySelectorAll('pre code').forEach(block => {
         if (block.dataset.enhanced) return;
         block.dataset.enhanced = 'true';
-        if (typeof hljs !== 'undefined') hljs.highlightElement(block);
+
+        const pureCode = block.textContent || '';
+        block.dataset.rawCode = pureCode;
+
+        if (typeof hljs !== 'undefined') {
+          hljs.highlightElement(block);
+        } else {
+          block.innerHTML = applyBuiltinSyntaxColors(pureCode);
+        }
 
         const pre = block.parentElement;
         if (!pre || pre.parentElement?.classList.contains('code-block-wrap')) return;
@@ -3108,7 +3348,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           const previewBtn = document.createElement('button');
           previewBtn.className = 'preview-code-btn';
           previewBtn.innerHTML = `${ICONS.play}<span>Preview</span>`;
-          previewBtn.onclick = () => openCodePreview(block.innerText, lowerLang);
+          previewBtn.onclick = () => openCodePreview(block.dataset.rawCode || block.innerText, lowerLang);
           actionsDiv.appendChild(previewBtn);
         }
 
@@ -3116,7 +3356,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
         btn.className = 'copy-code-btn';
         btn.innerHTML = `${ICONS.copy}<span>Copy code</span>`;
         btn.onclick = () => {
-          navigator.clipboard.writeText(block.innerText);
+          navigator.clipboard.writeText(block.dataset.rawCode || block.innerText);
           btn.querySelector('span').textContent = 'Copied!';
           setTimeout(() => btn.querySelector('span').textContent = 'Copy code', 1500);
         };
@@ -3184,7 +3424,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       }
     }
 
-    function speakResponse(btn) {
+    async function speakResponse(btn) {
       const isSameBtnPlaying = activeTtsBtn === btn;
       stopAllSpeech();
       if (isSameBtnPlaying) return;
@@ -3197,51 +3437,75 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       clone.querySelectorAll('.thinking-box, .code-block-wrap').forEach(el => el.remove());
       const cleanText = (clone.innerText || '')
         .replace(/[*#_`~>]/g, '')
+        .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
         .replace(/\s+/g, ' ')
         .trim();
 
       if (!cleanText) return;
 
       const span = btn.querySelector('span');
-      if (span) span.textContent = 'Stop';
+      if (span) span.textContent = 'Loading...';
       activeTtsBtn = btn;
 
-      // 1. Pehle Native Browser SpeechSynthesis try karein (agar available ho)
+      const apiKey = localStorage.getItem('kovex_groq_key');
+      if (apiKey) {
+        try {
+          const ttsEndpoint = 'https://' + 'api.' + 'groq.com' + '/openai/v1/audio/speech';
+          const res = await fetch(ttsEndpoint, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${apiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              model: 'canopylabs/orpheus-v1-english',
+              voice: 'troy',
+              input: cleanText.slice(0, 900),
+              response_format: 'wav'
+            })
+          });
+
+          if (res.ok && activeTtsBtn === btn) {
+            const audioBlob = await res.blob();
+            const blobUrl = URL.createObjectURL(audioBlob);
+            const audio = new Audio(blobUrl);
+            activeTtsAudio = audio;
+            if (span) span.textContent = 'Stop';
+            audio.onended = () => {
+              URL.revokeObjectURL(blobUrl);
+              stopAllSpeech();
+            };
+            audio.onerror = () => {
+              URL.revokeObjectURL(blobUrl);
+              playBrowserSpeechFallback(cleanText, btn);
+            };
+            await audio.play();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      playBrowserSpeechFallback(cleanText, btn);
+    }
+
+    function playBrowserSpeechFallback(cleanText, btn) {
+      if (activeTtsBtn !== btn) return;
+      const span = btn.querySelector('span');
+      if (span) span.textContent = 'Stop';
+
       if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
         try {
+          window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(cleanText);
           utter.lang = 'hi-IN';
-          utter.rate = 1.02;
+          utter.rate = 1.0;
           utter.onend = () => stopAllSpeech();
-          utter.onerror = () => playCloudTtsFallback(cleanText, btn);
+          utter.onerror = () => stopAllSpeech();
           window.speechSynthesis.speak(utter);
           return;
         } catch (e) {}
       }
-
-      // 2. Fallback: WebView / Mobile Apps ke liye Cloud Audio TTS
-      playCloudTtsFallback(cleanText, btn);
-    }
-
-    function playCloudTtsFallback(fullText, btn) {
-      const chunks = fullText.match(/.{1,180}(\s|$)|.{1,180}/g) || [];
-      let idx = 0;
-
-      function playNextChunk() {
-        if (activeTtsBtn !== btn || idx >= chunks.length) {
-          stopAllSpeech();
-          return;
-        }
-        const part = encodeURIComponent(chunks[idx++].trim());
-        const ttsUrl = 'https://' + 'translate.' + 'google.com' + '/translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q=' + part;
-        const audio = new Audio(ttsUrl);
-        activeTtsAudio = audio;
-        audio.onended = playNextChunk;
-        audio.onerror = () => stopAllSpeech();
-        audio.play().catch(() => stopAllSpeech());
-      }
-
-      playNextChunk();
+      stopAllSpeech();
     }
 
     async function regenerateResponse(msgIndex) {
@@ -3288,25 +3552,143 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       sendMessage();
     }
 
-    /* Strip <think> blocks completely and render clean Markdown */
-    function formatFinalResponseWithThinking(rawText, isStillThinking = false) {
-      let text = String(rawText || '');
-      text = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
-      if (text.includes('<think>')) {
-        text = text.slice(0, text.indexOf('<think>')).trim();
-      }
-      if (!text && isStillThinking) {
-        return `<div class="meta-thinking-wrap"><svg class="meta-thinking-spinner" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#kovexSpinGrad)"/></svg><span>Thinking...</span></div>`;
-      }
-      return typeof marked !== 'undefined' ? marked.parse(text) : escapeHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    function updateReasoningToggleUI() {
+      const btn = document.getElementById('reasoningToggleBtn');
+      const lbl = document.getElementById('reasoningBtnLabel');
+      if (!btn) return;
+      if (lbl) lbl.textContent = isReasoningMode ? 'Thinking' : 'Think';
+      btn.style.borderColor = isReasoningMode ? 'var(--accent-solid)' : 'var(--border-color)';
+      btn.style.color = isReasoningMode ? 'var(--accent-solid)' : 'var(--text-secondary)';
+      btn.style.background = isReasoningMode ? 'rgba(37, 99, 235, 0.12)' : 'var(--bg-sidebar)';
+      btn.style.boxShadow = isReasoningMode ? '0 0 12px rgba(37, 99, 235, 0.22)' : 'none';
     }
 
-    /* Intelligent Intent-Based Router + Adaptive Temperature */
+    function toggleReasoningMode() {
+      isReasoningMode = !isReasoningMode;
+      localStorage.setItem('kovex_reasoning_mode', String(isReasoningMode));
+      updateReasoningToggleUI();
+    }
+
+    /* Render <think> collapsible block when Reasoning Mode is ON + clean Markdown final answer */
+    function formatFinalResponseWithThinking(rawText, isStillThinking = false) {
+      let text = String(rawText || '');
+      let thinkBlockHtml = '';
+
+      const completeThinkMatch = text.match(/<think>([\s\S]*?)<\/think>/i);
+      if (completeThinkMatch) {
+        const thoughtText = completeThinkMatch[1].trim();
+        text = text.replace(completeThinkMatch[0], '').trim();
+        if (thoughtText && isReasoningMode) {
+          thinkBlockHtml = `<details class="thinking-box"><summary><svg class="thinking-kovex-static" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#kovexSpinGrad)"/></svg><span>Thought Process (Tap to view)</span></summary><div class="thinking-content">${escapeHtml(thoughtText)}</div></details>`;
+        }
+      } else if (text.includes('<think>')) {
+        const startIdx = text.indexOf('<think>');
+        const liveThought = text.slice(startIdx + 7).trim();
+        text = text.slice(0, startIdx).trim();
+        if (isReasoningMode) {
+          thinkBlockHtml = `<details class="thinking-box" open><summary><svg class="thinking-kovex-spin" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#kovexSpinGrad)"/></svg><span>Thinking & Analyzing...</span></summary><div class="thinking-content">${escapeHtml(liveThought || 'Analyzing problem step-by-step...')}</div></details>`;
+        }
+      }
+
+      if (!text && !thinkBlockHtml && isStillThinking) {
+        const label = isReasoningMode ? 'Deep Thinking...' : 'Thinking...';
+        return `<div class="meta-thinking-wrap"><svg class="meta-thinking-spinner" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#kovexSpinGrad)"/></svg><span>${label}</span></div>`;
+      }
+
+      const parsedAnswer = text
+        ? (typeof marked !== 'undefined' ? marked.parse(text) : renderBuiltinMarkdown(text))
+        : '';
+
+      return thinkBlockHtml + parsedAnswer;
+    }
+
+    /* Built-in Standalone Markdown Parser (Works 100% Offline & in APK without marked.js) */
+    function renderBuiltinMarkdown(mdText) {
+      const codeBlocks = [];
+      let raw = String(mdText || '');
+
+      // 1. Extract fenced code blocks ```lang ... ```
+      raw = raw.replace(/```([\w-]*)\s*\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const cleanLang = (lang || 'code').trim();
+        const token = `@@CODEBLOCK_${codeBlocks.length}@@`;
+        codeBlocks.push(`<pre><code class="language-${escapeHtml(cleanLang)}">${escapeHtml(code.replace(/\n$/, ''))}</code></pre>`);
+        return `\n${token}\n`;
+      });
+
+      // Handle unclosed streaming code block at the end
+      raw = raw.replace(/```([\w-]*)\s*\n?([\s\S]*)$/g, (_, lang, code) => {
+        const cleanLang = (lang || 'code').trim();
+        const token = `@@CODEBLOCK_${codeBlocks.length}@@`;
+        codeBlocks.push(`<pre><code class="language-${escapeHtml(cleanLang)}">${escapeHtml(code)}</code></pre>`);
+        return `\n${token}\n`;
+      });
+
+      // 2. Escape remaining HTML safely
+      let html = escapeHtml(raw);
+
+      // 3. Headings, Blockquotes, HR, Inline Code, Bold, Italic, Links
+      html = html
+        .replace(/^####\s+(.*)$/gm, '<h4>$1</h4>')
+        .replace(/^###\s+(.*)$/gm, '<h3>$1</h3>')
+        .replace(/^##\s+(.*)$/gm, '<h2>$1</h2>')
+        .replace(/^#\s+(.*)$/gm, '<h1>$1</h1>')
+        .replace(/^---$/gm, '<hr>')
+        .replace(/^&gt;\s+(.*)$/gm, '<blockquote>$1</blockquote>')
+        .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+      // 4. Bullet & Numbered Lists
+      html = html.replace(/(?:^(?:[-*•]|\d+\.)\s+.*(?:\n|$))+/gm, (listBlock) => {
+        const lines = listBlock.trim().split('\n');
+        const isOrdered = /^\d+\./.test(lines[0].trim());
+        const tag = isOrdered ? 'ol' : 'ul';
+        const items = lines.map(l => `<li>${l.replace(/^(?:[-*•]|\d+\.)\s+/, '')}</li>`).join('');
+        return `<${tag}>${items}</${tag}>`;
+      });
+
+      // 5. Paragraphs & Line Breaks
+      html = html
+        .split(/\n{2,}/)
+        .map(block => {
+          const b = block.trim();
+          if (!b) return '';
+          if (/^<(h[1-4]|ul|ol|blockquote|hr|pre)/.test(b) || /^@@CODEBLOCK_\d+@@$/.test(b)) return b;
+          return `<p>${b.replace(/\n/g, '<br>')}</p>`;
+        })
+        .join('\n');
+
+      // 6. Restore Code Blocks
+      codeBlocks.forEach((blockHtml, idx) => {
+        html = html.replace(`@@CODEBLOCK_${idx}@@`, blockHtml);
+      });
+
+      return html;
+    }
+
+    /* Intelligent Intent-Based Router + Explicit Reasoning Toggle */
     function resolveSmartModel(userText, hasAttachedFile = false) {
       const userTemp = parseFloat(localStorage.getItem('kovex_temp') || '0.7');
       const selected = document.getElementById('modelSelect').value;
+      const cleanPrompt = String(userText || '').trim();
+      const isShortChat = cleanPrompt.length < 40 && !hasAttachedFile;
+
+      if (isReasoningMode) {
+        const reasonModel = (selected === 'qwen/qwen3.8-27b' || selected === 'openai/gpt-oss-120b')
+          ? selected
+          : 'openai/gpt-oss-120b';
+        return {
+          model: reasonModel,
+          modeLabel: `Thinking · ${reasonModel === 'qwen/qwen3.8-27b' ? 'Qwen 27B' : 'GPT-OSS 120B'}`,
+          effort: isShortChat ? 'low' : 'medium',
+          temp: 0.5,
+          isReasoning: true
+        };
+      }
+
       if (selected !== 'auto') {
-        return { model: selected, modeLabel: selected, effort: 'medium', temp: userTemp, isReasoning: true };
+        return { model: selected, modeLabel: selected, effort: 'low', temp: userTemp, isReasoning: false };
       }
 
       const lower = userText.toLowerCase().trim();
@@ -3315,18 +3697,18 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       const isCreative = /(story|poem|shayari|caption|script|youtube|hook|idea|brainstorm|kahani|joke|roast)/i.test(lower);
 
       if (needsCoding) {
-        return { model: 'openai/gpt-oss-120b', modeLabel: 'Auto · Code Think 120B', effort: 'high', temp: 0.25, isReasoning: true };
+        return { model: 'openai/gpt-oss-120b', modeLabel: 'Auto · Code 120B', effort: 'low', temp: 0.25, isReasoning: false };
       }
       if (needsDeepThinking) {
-        return { model: 'openai/gpt-oss-120b', modeLabel: 'Auto · Deep Think 120B', effort: 'high', temp: 0.35, isReasoning: true };
+        return { model: 'openai/gpt-oss-120b', modeLabel: 'Auto · Smart 120B', effort: 'low', temp: 0.35, isReasoning: false };
       }
       if (isCreative) {
-        return { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Creative Qwen 27B', effort: 'low', temp: Math.min(1.0, userTemp + 0.15), isReasoning: false };
+        return { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Creative Qwen 27B', effort: 'none', temp: Math.min(1.0, userTemp + 0.15), isReasoning: false };
       }
       if (userText.length < 35 && /^(hi|hello|hey|hii|kya hal|kaise ho|thanks|thank you|ok|okay|bye|namaste|salam)/i.test(lower)) {
         return { model: 'openai/gpt-oss-20b', modeLabel: 'Auto · Instant 20B', effort: 'low', temp: 0.6, isReasoning: false };
       }
-      return { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Qwen 27B', effort: 'low', temp: userTemp, isReasoning: false };
+      return { model: 'qwen/qwen3.8-27b', modeLabel: 'Auto · Qwen 27B', effort: 'none', temp: userTemp, isReasoning: false };
     }
 
     let isWebSearchEnabled = false;
@@ -3543,11 +3925,18 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       const savedFileName = attachedFileName;
       const savedFileRaw = attachedFileContent;
       const savedImageUrl = attachedImageBase64;
+      const savedPdfChunks = [...attachedPdfChunks];
 
       if (attachedFileContent || attachedImageBase64) {
         if (attachedFileContent) {
-          const structuredFile = formatFileWithLineNumbers(attachedFileContent, attachedFileName);
-          aiPayloadText = `${rawUserText || 'Please analyze this attached file thoroughly and reference exact line numbers where relevant:'}\n\n[Attached File: ${attachedFileName}]\n\`\`\`\n${structuredFile}\n\`\`\``;
+          const isPdf = savedFileName.toLowerCase().endsWith('.pdf') && savedPdfChunks.length > 0;
+          if (isPdf) {
+            const relevantPdfText = selectRelevantPdfChunks(savedPdfChunks, rawUserText || 'summary overview key points');
+            aiPayloadText = `${rawUserText || 'Summarize this PDF document and highlight key points with page references:'}\n\n[Attached PDF: ${savedFileName} | Total Chunks: ${savedPdfChunks.length}]\n\`\`\`\n${relevantPdfText}\n\`\`\``;
+          } else {
+            const structuredFile = formatFileWithLineNumbers(attachedFileContent, attachedFileName);
+            aiPayloadText = `${rawUserText || 'Please analyze this attached file thoroughly and reference exact line numbers where relevant:'}\n\n[Attached File: ${attachedFileName}]\n\`\`\`\n${structuredFile}\n\`\`\``;
+          }
         }
         clearAttachedFile();
       }
@@ -3567,6 +3956,15 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
       if (getUserQuestionCount(currentChat) >= MAX_QUESTIONS_PER_CHAT) {
         updateChatLimitUI(currentChat);
         return;
+      }
+
+      if (savedPdfChunks.length > 0) {
+        currentChat.activePdf = { name: savedFileName, chunks: savedPdfChunks };
+      } else if (!savedFileName && currentChat.activePdf && rawUserText) {
+        const matchedChunks = selectRelevantPdfChunks(currentChat.activePdf.chunks, rawUserText);
+        if (matchedChunks) {
+          aiPayloadText = `${rawUserText}\n\n[Reference Context from Uploaded PDF: ${currentChat.activePdf.name}]\n\`\`\`\n${matchedChunks}\n\`\`\``;
+        }
       }
 
       const userMsgIdx = currentChat.messages.length;
@@ -3706,7 +4104,7 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
           : '';
 
         const personaPrompts = {
-          auto_hinglish: `CRITICAL TONE, EMOJI & LANGUAGE RULE: Automatically mirror the user's exact conversational tone, energy, formality, and slang in a deeply realistic, human-like way. ALWAYS include natural, expressive emojis (like 🚀, ✨, 💡, 🔥, 👨‍💻, 😄, ✅) naturally in your headings, bullet points, and replies by default so conversations feel lively and friendly. Respond in natural everyday Hinglish (Hindi + English written in Roman script), unless the user explicitly writes purely in English or requests another language. Format answers cleanly for mobile reading like ChatGPT/Gemini: use clear headings, structured bullet lists with bold labels, and short readable paragraphs.`,
+          auto_hinglish: `CRITICAL TONE, EMOJI & LANGUAGE RULE: Automatically mirror the user's exact conversational tone, energy, formality, and slang in a deeply realistic, human-like way. Include expressive emojis (like 🚀, ✨, 💡, 🔥) ONLY in your normal text headings and explanations—STRICTLY NEVER put any emojis inside code blocks or code comments. When generating HTML games or apps, always include working touch + click controls and an instant Restart button. Respond in natural everyday Hinglish (Hindi + English written in Roman script), unless the user explicitly writes purely in English or requests another language.`,
           coder: 'You are a 10x Senior Software Engineer. Think carefully about edge cases, then write clean, well-explained, production-grade code.',
           teacher: 'Explain concepts step-by-step in easy Hinglish with clear headings and relatable real-world examples.',
           professional: 'Respond in clear, polished, well-structured English.'
@@ -3740,8 +4138,12 @@ IDENTITY & CREATOR RULES (Follow naturally and realistically):
             body: JSON.stringify({
               model: modelToTry,
               temperature: temp,
-              max_tokens: 2048,
-              ...(modelToTry.includes('qwen') ? { reasoning_effort: 'none' } : modelToTry.includes('gpt-oss') ? { reasoning_effort: 'low' } : {}),
+              max_tokens: (isReasoningMode || hasFile || route.modeLabel.includes('Code')) ? 6144 : 4096,
+              ...(modelToTry.includes('qwen')
+                ? { reasoning_effort: isReasoningMode ? (route.effort || 'medium') : 'none' }
+                : modelToTry.includes('gpt-oss')
+                  ? { reasoning_effort: isReasoningMode ? (route.effort || 'medium') : 'low', include_reasoning: isReasoningMode }
+                  : {}),
               stream: true,
               messages: [
                 {
