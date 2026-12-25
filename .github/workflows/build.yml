@@ -16,7 +16,7 @@ jobs:
         run: |
           npm install
           npx cap sync android
-      - name: Fix AndroidManifest Namespace
+      - name: Fix AndroidManifest Namespace & Lock Portrait
         run: |
           python3 -c '
           import re
@@ -24,6 +24,8 @@ jobs:
           s = open(p).read()
           full_ns = "http://" + "schemas." + "android.com" + "/apk/res/android"
           s = re.sub(r"xmlns:android=\"[^\"]*\"", f"xmlns:android=\"{full_ns}\"", s, count=1)
+          if "android:screenOrientation" not in s:
+              s = s.replace("<activity", "<activity android:screenOrientation=\"portrait\"", 1)
           open(p, "w").write(s)
           '
       - name: Build APK
